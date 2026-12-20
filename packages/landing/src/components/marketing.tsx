@@ -1,5 +1,5 @@
-import type { FC, ReactNode } from 'react';
-import Link from 'next/link';
+import type { FC, ReactNode } from "react";
+import Link from "next/link";
 import {
   PiArrowSquareOut,
   PiCamera,
@@ -9,9 +9,9 @@ import {
   PiMonitorPlay,
   PiShieldCheck,
   PiStack,
-} from 'react-icons/pi';
+} from "react-icons/pi";
 
-const GITHUB = 'https://github.com/hieudoanm/open.snap';
+const GITHUB = "https://github.com/hieudoanm/open.snap";
 
 export const SiteHeader: FC = () => (
   <header className="border-base-300 bg-base-100/80 sticky top-0 z-10 border-b backdrop-blur">
@@ -43,7 +43,8 @@ export const SiteFooter: FC = () => (
         href={GITHUB}
         target="_blank"
         rel="noreferrer"
-        className="link link-hover inline-flex items-center gap-1.5">
+        className="link link-hover inline-flex items-center gap-1.5"
+      >
         <PiGithubLogo aria-hidden />
         github.com/hieudoanm/open.snap
       </a>
@@ -60,23 +61,23 @@ interface Feature {
 const FEATURES: Feature[] = [
   {
     icon: PiCamera,
-    title: 'Visible screenshot',
-    body: 'Capture exactly what is on screen — the viewport, not the page source. PNG or JPEG with a quality slider.',
+    title: "Visible screenshot",
+    body: "Capture exactly what is on screen — the viewport, not the page source. PNG or JPEG with a quality slider.",
   },
   {
     icon: PiImage,
-    title: 'Full-page screenshot',
-    body: 'Scroll, stitch and save the entire page as one tall image. Optionally pre-scrolls to trigger lazy-loaded images first.',
+    title: "Full-page screenshot",
+    body: "Scroll, stitch and save the entire page as one tall image. Optionally pre-scrolls to trigger lazy-loaded images first.",
   },
   {
     icon: PiFilmStrip,
-    title: 'Tab video',
-    body: 'Record the visible tab as WebM with tab audio until you stop — for demos, bugs and walkthroughs.',
+    title: "Tab video",
+    body: "Record the visible tab as WebM with tab audio until you stop — for demos, bugs and walkthroughs.",
   },
   {
     icon: PiMonitorPlay,
-    title: 'Full-page scan video',
-    body: 'An automatic vertical scan that records the whole page top to bottom, no manual scrolling required.',
+    title: "Full-page scan video",
+    body: "An automatic vertical scan that records the whole page top to bottom, no manual scrolling required.",
   },
 ];
 
@@ -93,7 +94,8 @@ export const Features: FC = () => (
       {FEATURES.map(({ icon: Icon, title, body }) => (
         <article
           key={title}
-          className="card border-base-300 bg-base-100 border">
+          className="card border-base-300 bg-base-100 border"
+        >
           <div className="card-body gap-2">
             <div className="bg-primary/10 text-primary rounded-box flex size-10 items-center justify-center">
               <Icon className="size-5" aria-hidden />
@@ -109,25 +111,25 @@ export const Features: FC = () => (
 
 const STEPS: { title: string; body: ReactNode }[] = [
   {
-    title: 'Build the extension',
+    title: "Build the extension",
     body: (
       <>
         Clone the repo and run <code>pnpm build</code> — the loadable bundle
-        lands in <code>dist/open-snap</code>.
+        lands in <code>packages/extensions/browsers/dist/open-snap</code>.
       </>
     ),
   },
   {
-    title: 'Load it unpacked',
+    title: "Load it unpacked",
     body: (
       <>
-        Open <code>chrome://extensions</code>, enable developer mode and choose{' '}
+        Open <code>chrome://extensions</code>, enable developer mode and choose{" "}
         <em>Load unpacked</em>.
       </>
     ),
   },
   {
-    title: 'Click the icon',
+    title: "Click the icon",
     body: (
       <>
         Pick a picture or a video, visible part or entire page — the file
@@ -168,9 +170,9 @@ export const PrivacyNote: FC = () => (
         <h2 className="font-semibold">Private by design</h2>
         <p className="text-base-content/70 mt-1 text-sm">
           Runtime code is dependency-free JavaScript — no remote code, no
-          analytics, no telemetry. The only permission that touches page
-          content is <code>activeTab</code>, granted per click, and the
-          extension works fully offline.
+          analytics, no telemetry. The only permission that touches page content
+          is <code>activeTab</code>, granted per click, and the extension works
+          fully offline.
         </p>
       </div>
     </div>
@@ -182,7 +184,8 @@ export const PrivacyNote: FC = () => (
         href={`${GITHUB}/releases`}
         target="_blank"
         rel="noreferrer"
-        className="btn btn-outline gap-1.5">
+        className="btn btn-outline gap-1.5"
+      >
         <PiStack aria-hidden />
         Source & releases
         <PiArrowSquareOut className="size-3.5" aria-hidden />

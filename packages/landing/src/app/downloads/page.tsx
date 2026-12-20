@@ -1,22 +1,22 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import type { FC } from 'react';
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { FC } from "react";
 import {
   PiBrowser,
   PiDownloadSimple,
   PiFileZip,
   PiGithubLogo,
-} from 'react-icons/pi';
-import { SiteFooter, SiteHeader } from '@/components/marketing';
+} from "react-icons/pi";
+import { SiteFooter, SiteHeader } from "@/components/marketing";
 
 export const metadata: Metadata = {
-  title: 'Downloads',
+  title: "Downloads",
   description:
-    'Install Open Snap — build the extension from source and load it unpacked in Chromium, or grab the packaged zip.',
-  alternates: { canonical: '/downloads' },
+    "Install Open Snap — build the extension from source and load it unpacked in Chromium, or grab the packaged zip.",
+  alternates: { canonical: "/downloads" },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/open.snap';
+const GITHUB = "https://github.com/hieudoanm/open.snap";
 
 const DownloadsPage: FC = () => (
   <div className="bg-base-200 text-base-content flex min-h-dvh flex-col">
@@ -24,8 +24,8 @@ const DownloadsPage: FC = () => (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
       <h1 className="text-3xl font-bold tracking-tight">Downloads</h1>
       <p className="text-base-content/70 mt-3">
-        Open Snap is not on the Chrome Web Store yet — install it straight
-        from source in about a minute.
+        Open Snap is not on the Chrome Web Store yet — install it straight from
+        source in about a minute.
       </p>
 
       <section className="mt-8 space-y-4">
@@ -39,14 +39,13 @@ const DownloadsPage: FC = () => (
             </div>
             <ol className="text-base-content/70 list-decimal space-y-1 pl-5 text-sm">
               <li>
-                Clone{' '}
-                <code>github.com/hieudoanm/open.snap</code> and run{' '}
+                Clone <code>github.com/hieudoanm/open.snap</code> and run{" "}
                 <code>pnpm install && pnpm build</code> at the repo root.
               </li>
               <li>
-                Open <code>chrome://extensions</code>, enable{' '}
-                <em>Developer mode</em>, click <em>Load unpacked</em> and pick{' '}
-                <code>dist/open-snap</code>.
+                Open <code>chrome://extensions</code>, enable{" "}
+                <em>Developer mode</em>, click <em>Load unpacked</em> and pick{" "}
+                <code>packages/extensions/browsers/dist/open-snap</code>.
               </li>
               <li>Pin Open Snap to the toolbar and click it on any page.</li>
             </ol>
@@ -62,9 +61,9 @@ const DownloadsPage: FC = () => (
               <h2 className="card-title text-base">Packaged zip</h2>
             </div>
             <p className="text-base-content/70 text-sm">
-              <code>pnpm build</code> also produces a zip in{' '}
-              <code>download/</code> — unzip it and load the folder as an
-              unpacked extension the same way.
+              <code>pnpm build</code> also produces a zip in{" "}
+              <code>packages/extensions/browsers/download/</code> — unzip it and
+              load the folder as an unpacked extension the same way.
             </p>
           </div>
         </article>
@@ -90,7 +89,8 @@ const DownloadsPage: FC = () => (
           href={GITHUB}
           target="_blank"
           rel="noreferrer"
-          className="btn btn-primary gap-1.5">
+          className="btn btn-primary gap-1.5"
+        >
           <PiDownloadSimple aria-hidden />
           Open the repository
         </a>
