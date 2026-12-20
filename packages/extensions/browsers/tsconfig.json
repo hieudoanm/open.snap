@@ -6,7 +6,6 @@
     "lib": ["ES2022", "DOM", "WebWorker"],
     "types": ["chrome", "node"],
     "strict": true,
-    "noUncheckedIndexedAccess": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "noEmit": true

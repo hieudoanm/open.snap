@@ -3,7 +3,7 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ICONS = ROOT / "icons"
+ICONS = ROOT / "public" / "icons"
 
 
 def chunk(kind, data):
