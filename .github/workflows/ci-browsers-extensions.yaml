@@ -1,0 +1,60 @@
+name: CI / Browser Extensions
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension:
+    name: Extension - Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.30.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck extension
+        working-directory: packages/extensions/browsers
+        run: pnpm run typecheck
+
+      - name: Test extension with coverage
+        working-directory: packages/extensions/browsers
+        run: pnpm run test:coverage
+
+      - name: Build extension
+        working-directory: packages/extensions/browsers
+        run: pnpm run build
+
+      - name: Upload extension zip
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: open-snap-chromium
+          path: packages/extensions/browsers/download/open-snap-chromium.zip
+          if-no-files-found: error
+          retention-days: 7
