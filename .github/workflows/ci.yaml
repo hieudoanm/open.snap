@@ -52,6 +52,42 @@ jobs:
         working-directory: packages/extensions/browsers
         run: pnpm run build
 
+      - name: Upload extension zip
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: open-snap-chromium
+          path: packages/extensions/browsers/download/open-snap-chromium.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Release
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    needs: [extension]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Download extension artifact
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: open-snap-chromium
+          path: dist
+
+      - name: Publish "latest" release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          git push origin :refs/tags/latest || true
+          gh release create latest dist/open-snap-chromium.zip \
+            --title "Open Snap (latest)" \
+            --notes "Latest Open Snap build. Unzip open-snap-chromium.zip and load it as an unpacked extension at chrome://extensions — see https://hieudoanm.github.io/open.snap/downloads for full install instructions." \
+            --latest
+
   landing-build:
     name: Landing - Build
     runs-on: ubuntu-latest
