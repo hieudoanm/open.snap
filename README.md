@@ -16,9 +16,17 @@ videos.
   speed, automatic downloads, and recording state recovery after service-worker
   restarts.
 
+## Repository layout
+
+- `packages/extensions/browsers` — `@open-snap/browser`, the Chromium MV3
+  extension (TypeScript, webpack, Vitest).
+- `packages/landing` — `@open-snap/landing`, the marketing and downloads site
+  (Next.js static export) deployed to GitHub Pages at
+  <https://hieudoanm.github.io/open.snap/>.
+
 ## Browser support
 
-The complete extension targets Chromium browsers with Manifest V3 and the
+The extension targets Chromium browsers with Manifest V3 and the
 `tabCapture`/`offscreen` APIs: Chrome, Edge, Brave, Arc, and similar browsers
 running Chromium 116 or newer.
 
@@ -28,6 +36,7 @@ offscreen-document APIs. They are not supported by this build.
 ## Install for development
 
 ```bash
+pnpm install
 pnpm build
 ```
 
@@ -36,11 +45,8 @@ Then:
 1. Open `chrome://extensions` in a Chromium browser.
 2. Enable **Developer mode**.
 3. Choose **Load unpacked**.
-4. Select `dist/open-snap` from this repository.
+4. Select `packages/extensions/browsers/dist/open-snap` from this repository.
 5. Pin Open Snap and click its toolbar icon.
-
-During development the repository root can also be loaded directly as an
-unpacked extension.
 
 ## Usage
 
@@ -56,13 +62,17 @@ manually.
 
 ## How it works
 
-- `background.js` orchestrates capture jobs, downloads, tab access, and state.
-- `content.js` measures pages, scrolls them, warms lazy content, hides repeated
-  fixed/sticky elements after the first image tile, and restores the page.
-- `offscreen.js` stitches image tiles on a canvas and runs `MediaRecorder`.
-  Offscreen documents only have access to `chrome.runtime`, so they mint blob
-  URLs and the service worker performs downloads through `chrome.downloads`.
-- `popup.js` provides the capture controls and live state.
+- The service worker (`src/entries/background.ts`) orchestrates capture jobs,
+  downloads, tab access, and state.
+- The content script (`src/entries/content.ts`) measures pages, scrolls them,
+  warms lazy content, hides repeated fixed/sticky elements after the first
+  image tile, and restores the page.
+- The offscreen document (`src/entries/offscreen.ts`) stitches image tiles on a
+  canvas and runs `MediaRecorder`. Offscreen documents only have access to
+  `chrome.runtime`, so they mint blob URLs and the service worker performs
+  downloads through `chrome.downloads`.
+- The popup (`src/entries/popup.ts`) provides the capture controls and live
+  state.
 
 Full-page pictures are necessarily viewport composites because
 `chrome.tabs.captureVisibleTab` can only photograph visible pixels. Likewise,
@@ -71,8 +81,8 @@ outside the viewport cannot be recorded simultaneously by the browser.
 
 ## Permissions
 
-| Permission   | Why it is needed                                             |
-| ------------ | ------------------------------------------------------------ |
+| Permission   | Why it is needed                                              |
+| ------------ | ------------------------------------------------------------- |
 | `activeTab`  | Capture and script only the tab explicitly opened by the user |
 | `scripting`  | Inject the scrolling/measuring content script                 |
 | `tabCapture` | Capture current-tab video and audio                           |
@@ -103,16 +113,14 @@ capture data anywhere.
 ## Commands
 
 ```bash
-pnpm check   # JavaScript syntax and extension file validation
-pnpm build   # validate, copy runtime files, and produce download/open-snap-chromium.zip
-pnpm icons   # regenerate PNG toolbar icons
+pnpm install                                      # install workspace dependencies
+pnpm build                                        # build all packages (extension zip + landing site)
+pnpm typecheck                                    # typecheck all packages
+pnpm test                                         # run all tests
+pnpm --filter @open-snap/browser test:coverage    # extension tests with coverage (>=80%)
+pnpm --filter @open-snap/browser icons            # regenerate PNG toolbar icons
 ```
 
-No runtime or development npm dependencies are required.
-
-## Website
-
-`packages/landing` is the marketing and downloads site — a Next.js static
-export deployed to GitHub Pages at
-<https://hieudoanm.github.io/open.snap/> (`pnpm --filter @open-snap/landing
-build` produces `packages/landing/out`).
+The extension build writes the loadable bundle to
+`packages/extensions/browsers/dist/open-snap` and packages
+`packages/extensions/browsers/download/open-snap-chromium.zip`.
