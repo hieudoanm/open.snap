@@ -2,17 +2,17 @@
 
 import type { FC } from 'react';
 
-const ErrorPage: FC<{ error: Error; reset: () => void }> = ({ reset }) => (
-  <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-    <h1 className="text-2xl font-bold">Something went wrong</h1>
-    <p className="text-base-content/70 max-w-md text-sm">
-      The page hit an unexpected error. Try again — if it keeps happening,
-      check the browser console.
-    </p>
-    <button type="button" className="btn btn-primary btn-sm" onClick={reset}>
+const Error: FC<{
+  error: Error & { digest?: string };
+  reset: () => void;
+}> = ({ error, reset }) => (
+  <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-5 text-center">
+    <h1 className="text-3xl font-bold">Something went wrong</h1>
+    <p className="text-base-content/60 max-w-md">{error.message}</p>
+    <button type="button" onClick={reset} className="btn btn-primary">
       Try again
     </button>
-  </div>
+  </main>
 );
 
-export default ErrorPage;
+export default Error;

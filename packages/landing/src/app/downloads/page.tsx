@@ -1,106 +1,78 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import type { FC } from "react";
+import type { Metadata } from 'next';
+import type { FC } from 'react';
 import {
   PiBrowser,
-  PiDownloadSimple,
-  PiFileZip,
-  PiGithubLogo,
-} from "react-icons/pi";
-import { SiteFooter, SiteHeader } from "@/components/marketing";
+  PiGoogleChromeLogo,
+  PiTerminal,
+  PiUploadSimple,
+} from 'react-icons/pi';
+
+import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
+import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 
 export const metadata: Metadata = {
-  title: "Downloads",
+  title: 'Downloads',
   description:
-    "Install Open Snap — build the extension from source and load it unpacked in Chromium, or grab the packaged zip.",
-  alternates: { canonical: "/downloads" },
+    'Download Open Snap — the free, open-source Chromium extension for visible and full-page screenshots plus tab video capture.',
+  alternates: { canonical: '/downloads/' },
 };
 
-const GITHUB = "https://github.com/hieudoanm/open.snap";
+const REPO = 'https://github.com/hieudoanm/open.snap';
+const RELEASES = `${REPO}/releases/latest/download`;
+const RELEASE_PAGE = `${REPO}/releases/latest`;
 
-const DownloadsPage: FC = () => (
-  <div className="bg-base-200 text-base-content flex min-h-dvh flex-col">
-    <SiteHeader />
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Downloads</h1>
-      <p className="text-base-content/70 mt-3">
-        Open Snap is not on the Chrome Web Store yet — install it straight from
-        source in about a minute.
-      </p>
+const EXTENSIONS: DownloadCell[] = [
+  {
+    name: 'Chromium',
+    icon: PiGoogleChromeLogo,
+    desc: 'Chrome, Edge, Brave, Arc — Manifest V3, Chromium 116+.',
+    assets: [{ label: '.zip', href: `${RELEASES}/open-snap-chromium.zip` }],
+  },
+];
 
-      <section className="mt-8 space-y-4">
-        <article className="card border-base-300 bg-base-100 border">
-          <div className="card-body gap-3">
-            <div className="flex items-center gap-3">
-              <div className="bg-primary/10 text-primary rounded-box flex size-10 items-center justify-center">
-                <PiGithubLogo className="size-5" aria-hidden />
-              </div>
-              <h2 className="card-title text-base">From source</h2>
-            </div>
-            <ol className="text-base-content/70 list-decimal space-y-1 pl-5 text-sm">
-              <li>
-                Clone <code>github.com/hieudoanm/open.snap</code> and run{" "}
-                <code>pnpm install && pnpm build</code> at the repo root.
-              </li>
-              <li>
-                Open <code>chrome://extensions</code>, enable{" "}
-                <em>Developer mode</em>, click <em>Load unpacked</em> and pick{" "}
-                <code>packages/extensions/browsers/dist/open-snap</code>.
-              </li>
-              <li>Pin Open Snap to the toolbar and click it on any page.</li>
-            </ol>
-          </div>
-        </article>
+const LOAD_UNPACKED = `# 1. Unzip the release asset
+unzip open-snap-chromium.zip -d open-snap
 
-        <article className="card border-base-300 bg-base-100 border">
-          <div className="card-body gap-3">
-            <div className="flex items-center gap-3">
-              <div className="bg-secondary/10 text-secondary rounded-box flex size-10 items-center justify-center">
-                <PiFileZip className="size-5" aria-hidden />
-              </div>
-              <h2 className="card-title text-base">Packaged zip</h2>
-            </div>
-            <p className="text-base-content/70 text-sm">
-              <code>pnpm build</code> also produces a zip in{" "}
-              <code>packages/extensions/browsers/download/</code> — unzip it and
-              load the folder as an unpacked extension the same way.
-            </p>
-          </div>
-        </article>
+# 2. Open chrome://extensions in your browser
+# 3. Enable "Developer mode" (top right)
+# 4. Click "Load unpacked" and select the open-snap/ folder
+# 5. Pin Open Snap to the toolbar and click it on any page`;
 
-        <article className="card border-base-300 bg-base-100 border">
-          <div className="card-body gap-3">
-            <div className="flex items-center gap-3">
-              <div className="bg-accent/10 text-accent rounded-box flex size-10 items-center justify-center">
-                <PiBrowser className="size-5" aria-hidden />
-              </div>
-              <h2 className="card-title text-base">Requirements</h2>
-            </div>
-            <ul className="text-base-content/70 list-disc space-y-1 pl-5 text-sm">
-              <li>Chromium 116 or newer (Chrome, Edge, Brave, Arc…)</li>
-              <li>Node.js 20+ and pnpm to build from source</li>
-            </ul>
-          </div>
-        </article>
-      </section>
+const BUILD_FROM_SOURCE = `git clone https://github.com/hieudoanm/open.snap.git
+cd open.snap
+pnpm install && pnpm build
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a
-          href={GITHUB}
-          target="_blank"
-          rel="noreferrer"
-          className="btn btn-primary gap-1.5"
-        >
-          <PiDownloadSimple aria-hidden />
-          Open the repository
-        </a>
-        <Link href="/" className="btn btn-ghost">
-          Back to overview
-        </Link>
-      </div>
-    </main>
-    <SiteFooter />
-  </div>
+# Load unpacked from:
+#   packages/extensions/browsers/dist/open-snap`;
+
+const Downloads: FC = () => (
+  <DownloadsTemplate
+    title="Download Open Snap"
+    tagline="A free, open-source Chromium extension for visible and full-page screenshots, plus visible-tab and full-page scan videos."
+    releaseUrl={RELEASE_PAGE}
+    sections={[
+      {
+        icon: PiBrowser,
+        title: 'Browser Extension',
+        cells: EXTENSIONS,
+        cols: 'sm:grid-cols-2',
+      },
+    ]}
+    panels={[
+      {
+        icon: PiUploadSimple,
+        title: 'Load it unpacked',
+        body: 'Open Snap is not on the Chrome Web Store — installing the zip takes about a minute:',
+        command: LOAD_UNPACKED,
+      },
+      {
+        icon: PiTerminal,
+        title: 'Or build from source',
+        body: 'Requires Node.js 20+ and pnpm:',
+        command: BUILD_FROM_SOURCE,
+      },
+    ]}
+  />
 );
 
-export default DownloadsPage;
+export default Downloads;

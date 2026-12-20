@@ -70,3 +70,37 @@ html,
 body {
   height: 100%;
 }
+
+/* Theme toggle: show only the icon for the inactive theme. */
+[data-theme='open-snap-dark'] .theme-icon-moon,
+[data-theme='open-snap-light'] .theme-icon-sun {
+  display: none;
+}
+
+/* Fully-rounded, flat buttons (ollama.com style) */
+.btn {
+  border-radius: 9999px;
+}
+
+/* Sticky-footer layout: page <main> grows, footer stays at the bottom. */
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Terminals stay dark in every theme: re-scope the neutral tokens that
+   .mockup-code reads. */
+.mockup-code {
+  --color-neutral: oklch(0.15 0 0);
+  --color-neutral-content: oklch(0.95 0 0);
+}
+
+/* Terminal's dim token uses base-content — invisible on the dark bg. */
+.mockup-code .text-base-content\/50 {
+  color: color-mix(in oklch, var(--color-neutral-content) 50%, transparent);
+}
