@@ -1,0 +1,4 @@
+/* Open Snap humans */
+Team: Hieu Doan — https://hieudoanm.github.io
+Site: https://hieudoanm.github.io/open.snap/
+Source: https://github.com/hieudoanm/open.snap

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Snap</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <h1>Open Snap</h1>
+          <p>Page captures and tab recordings</p>
+        </div>
+      </header>
+
+      <section class="panel" aria-labelledby="images-heading">
+        <div class="section-heading">
+          <h2 id="images-heading">Pictures</h2>
+          <span>PNG or JPEG</span>
+        </div>
+        <div class="action-grid">
+          <button id="visible-photo" class="action-button" type="button">
+            <strong>Visible part</strong>
+            <span>Capture what is on screen</span>
+          </button>
+          <button id="full-photo" class="action-button" type="button">
+            <strong>Entire page</strong>
+            <span>Scroll, stitch, and save one image</span>
+          </button>
+        </div>
+        <div class="settings-row">
+          <label for="image-format">Format</label>
+          <select id="image-format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </div>
+        <div class="settings-row" id="jpeg-quality-row" hidden>
+          <label for="jpeg-quality">JPEG quality</label>
+          <input id="jpeg-quality" type="number" min="0.5" max="1" step="0.05" value="0.92" />
+        </div>
+        <label class="check-row" for="warm-page">
+          <input id="warm-page" type="checkbox" checked />
+          <span>Pre-scroll to load lazy images</span>
+        </label>
+      </section>
+
+      <section class="panel" aria-labelledby="videos-heading">
+        <div class="section-heading">
+          <h2 id="videos-heading">Videos</h2>
+          <span>WebM with tab audio</span>
+        </div>
+        <div class="action-grid">
+          <button id="visible-video" class="action-button" type="button">
+            <strong>Visible part</strong>
+            <span>Record the tab until stopped</span>
+          </button>
+          <button id="full-video" class="action-button" type="button">
+            <strong>Entire page</strong>
+            <span>Record an automatic page scan</span>
+          </button>
+        </div>
+        <div class="settings-row">
+          <label for="scan-speed">Scan speed</label>
+          <div class="speed-control">
+            <input id="scan-speed" type="range" min="200" max="1600" step="50" value="650" />
+            <output id="scan-speed-value" for="scan-speed">650 px/s</output>
+          </div>
+        </div>
+        <button id="stop-video" class="stop-button" type="button" hidden>Stop recording</button>
+        <p class="note">
+          A full-page video is a recording of the visible tab while Open Snap scrolls through the
+          page. Keep the tab visible while capturing.
+        </p>
+      </section>
+
+      <section class="status-panel" aria-live="polite">
+        <div class="status-line">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status">Ready</span>
+        </div>
+        <div id="progress-wrap" class="progress-wrap" hidden>
+          <progress id="progress" max="1" value="0"></progress>
+          <span id="progress-label"></span>
+               </div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

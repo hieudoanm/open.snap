@@ -1,0 +1,19 @@
+# Open Snap
+
+> A Chromium (Manifest V3) extension for visible and full-page screenshots,
+> plus visible-tab and full-page scan videos. Free and open source.
+
+- Landing: https://hieudoanm.github.io/open.snap/
+- Source: https://github.com/hieudoanm/open.snap
+
+## Features
+
+- Visible screenshot (PNG/JPEG)
+- Full-page screenshot (scroll-and-stitch)
+- Visible tab video (WebM + tab audio)
+- Full-page scan video (automatic vertical scan)
+
+## Install
+
+Build from source (`pnpm install && pnpm build`) and load `dist/open-snap`
+unpacked at `chrome://extensions`. See /downloads.

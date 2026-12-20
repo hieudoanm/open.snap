@@ -1,0 +1,38 @@
+{
+  "name": "Open Snap",
+  "version": "0.1.0",
+  "description": "Capture visible and full-page screenshots, plus visible-tab and full-page scan videos.",
+  "author": "Hieu Doan",
+  "homepage_url": "https://github.com/hieudoanm/open.snap",
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16x16.png",
+    "32": "icons/32x32.png",
+    "48": "icons/48x48.png",
+    "96": "icons/96x96.png",
+    "128": "icons/128x128.png"
+  },
+  "action": {
+    "default_title": "Open Snap",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16x16.png",
+      "32": "icons/32x32.png",
+      "48": "icons/48x48.png",
+      "128": "icons/128x128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "offscreen",
+    "downloads",
+    "storage"
+  ],
+  "offline_enabled": true
+}

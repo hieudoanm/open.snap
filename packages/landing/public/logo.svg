@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120">
+  <rect width="120" height="120" rx="26" fill="#0e7490"/>
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round">
+    <path d="M34 48 V38 a4 4 0 0 1 4-4 H48"/>
+    <path d="M72 34 H82 a4 4 0 0 1 4 4 V48"/>
+    <path d="M86 72 V82 a4 4 0 0 1-4 4 H72"/>
+    <path d="M48 86 H38 a4 4 0 0 1-4-4 V72"/>
+  </g>
+  <circle cx="60" cy="60" r="11" fill="#ffffff"/>
+  <text x="140" y="72" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="700" fill="#0f172a">Open Snap</text>
+</svg>

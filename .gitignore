@@ -1,0 +1,6 @@
+.DS_Store
+coverage/
+dist/
+download/
+node_modules/
+*.log
