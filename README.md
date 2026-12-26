@@ -3,6 +3,12 @@
 Open Snap is a Chromium browser extension for capturing web pages as images and
 videos.
 
+## Screenshots
+
+| Extension popup                                                                        | Landing                                                                |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Open Snap popup — visible/full-page pictures and scan videos](assets/demo/popup.png) | ![Open Snap landing](packages/landing/screenshots/home/01-desktop.png) |
+
 ## Features
 
 - **Visible-part picture** — capture exactly what is visible in the current tab.
