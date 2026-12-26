@@ -2,7 +2,7 @@
   "name": "@open-snap/landing",
   "version": "0.0.1",
   "private": true,
-  "description": "Open Snap — Chromium extension for screenshots and tab videos",
+  "description": "Open Snap \u2014 Chromium extension for screenshots and tab videos",
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": "v26.15.1"
@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "daisyui": "5.8.3",
+    "motion": "15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
