@@ -5,9 +5,9 @@ videos.
 
 ## Screenshots
 
-| Extension popup                                                                        | Landing                                                                |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| ![Open Snap popup — visible/full-page pictures and scan videos](assets/demo/popup.png) | ![Open Snap landing](packages/landing/screenshots/home/01-desktop.png) |
+| Extension popup                                                                        | Landing                                       |
+| -------------------------------------------------------------------------------------- | --------------------------------------------- |
+| ![Open Snap popup — visible/full-page pictures and scan videos](assets/demo/popup.png) | ![Open Snap landing](assets/demo/landing.png) |
 
 ## Features
 
