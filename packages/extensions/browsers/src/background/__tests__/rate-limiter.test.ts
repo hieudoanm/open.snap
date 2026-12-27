@@ -1,14 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CaptureRateLimiter } from '../../src/background/rate-limiter';
+import { CaptureRateLimiter } from '../rate-limiter';
 
 describe('CaptureRateLimiter', () => {
   it('waits for the remaining interval', async () => {
     let now = 1000;
     const sleeps: number[] = [];
-    const limiter = new CaptureRateLimiter(500, () => now, async (ms) => {
-      sleeps.push(ms);
-      now += ms;
-    });
+    const limiter = new CaptureRateLimiter(
+      500,
+      () => now,
+      async (ms) => {
+        sleeps.push(ms);
+        now += ms;
+      }
+    );
     limiter.mark();
     now += 200;
     await limiter.wait();

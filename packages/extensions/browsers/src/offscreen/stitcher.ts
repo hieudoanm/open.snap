@@ -16,7 +16,7 @@ export interface StitchContextLike {
     x: number,
     y: number,
     width: number,
-    height: number,
+    height: number
   ): void;
 }
 
@@ -38,7 +38,7 @@ interface StitchJob {
   pageHeight: number;
   viewportWidth: number;
   viewportHeight: number;
-  format: "png" | "jpeg";
+  format: 'png' | 'jpeg';
   quality: number;
   frames: number;
   canvas: StitchCanvasLike | null;
@@ -66,7 +66,7 @@ export class Stitcher {
       pageHeight: Math.max(1, message.height),
       viewportWidth: Math.max(1, message.viewportWidth),
       viewportHeight: Math.max(1, message.viewportHeight),
-      format: message.format === "jpeg" ? "jpeg" : "png",
+      format: message.format === 'jpeg' ? 'jpeg' : 'png',
       quality: Number(message.quality) || 0.92,
       frames: 0,
       canvas: null,
@@ -83,7 +83,7 @@ export class Stitcher {
     x?: number;
     y?: number;
   }): Promise<{ frames: number; canvasWidth: number; canvasHeight: number }> {
-    if (!this.job) throw new Error("The stitching canvas is not ready.");
+    if (!this.job) throw new Error('The stitching canvas is not ready.');
     const image = await this.host.loadImage(message.dataUrl);
     if (!this.job.canvas) this.initializeCanvas(image);
 
@@ -112,15 +112,15 @@ export class Stitcher {
     mimeType: string;
   }> {
     if (!this.job?.canvas || !this.job.frames) {
-      throw new Error("There are no captured frames to stitch.");
+      throw new Error('There are no captured frames to stitch.');
     }
 
     const job = this.job;
     const canvas = job.canvas;
-    if (!canvas) throw new Error("There are no captured frames to stitch.");
-    const mimeType = job.format === "jpeg" ? "image/jpeg" : "image/png";
+    if (!canvas) throw new Error('There are no captured frames to stitch.');
+    const mimeType = job.format === 'jpeg' ? 'image/jpeg' : 'image/png';
     const blob = await canvas.toBlob(mimeType, job.quality);
-    if (!blob) throw new Error("Could not encode the stitched image.");
+    if (!blob) throw new Error('Could not encode the stitched image.');
     const objectUrl = this.host.createDownloadUrl(blob);
 
     this.job = null;
@@ -141,7 +141,7 @@ export class Stitcher {
   }
 
   private initializeCanvas(firstImage: StitchImageLike): void {
-    if (!this.job) throw new Error("The stitching canvas is not ready.");
+    if (!this.job) throw new Error('The stitching canvas is not ready.');
     const scaleX = firstImage.width / this.job.viewportWidth;
     const scaleY = firstImage.height / this.job.viewportHeight;
     const rawWidth = Math.max(1, this.job.pageWidth * scaleX);
@@ -150,7 +150,7 @@ export class Stitcher {
       1,
       MAX_CANVAS_DIMENSION / rawWidth,
       MAX_CANVAS_DIMENSION / rawHeight,
-      Math.sqrt(MAX_CANVAS_AREA / (rawWidth * rawHeight)),
+      Math.sqrt(MAX_CANVAS_AREA / (rawWidth * rawHeight))
     );
 
     const canvas = this.host.createCanvas();
@@ -158,11 +158,11 @@ export class Stitcher {
     canvas.height = Math.max(1, Math.round(rawHeight * fitScale));
     const context = canvas.getContext();
     if (!context)
-      throw new Error("Could not create the stitching canvas context.");
+      throw new Error('Could not create the stitching canvas context.');
     context.imageSmoothingEnabled = true;
-    context.imageSmoothingQuality = "high";
-    if (this.job.format === "jpeg") {
-      context.fillStyle = "#ffffff";
+    context.imageSmoothingQuality = 'high';
+    if (this.job.format === 'jpeg') {
+      context.fillStyle = '#ffffff';
       context.fillRect(0, 0, canvas.width, canvas.height);
     }
 

@@ -54,7 +54,7 @@ const FEATURES: Feature[] = [
 const STEPS = [
   {
     title: 'Click the toolbar icon',
-    body: 'Open Snap’s popup offers four capture actions: visible or entire page, picture or video. Pin it next to the address bar for one-click access.',
+    body: 'Click the toolbar action and Open Snap mounts a floating in-page widget with four capture actions: visible or entire page, picture or video.',
     snippet: 'Pictures: visible part · entire page',
   },
   {
@@ -157,7 +157,7 @@ const HomePage: NextPage = () => (
   <main>
     <Hero
       title="Snap any page. Record any tab."
-      description="A small Chromium extension for visible and full-page screenshots, plus WebM videos of the visible tab or an automatic full-page scan — all from one popup."
+      description="A small Chromium extension for visible and full-page screenshots, plus WebM videos of the visible tab or an automatic full-page scan — all from one floating widget."
       primary={{ label: 'Get started', href: '#install' }}
       secondary={{ label: 'Downloads', href: '/downloads/' }}
       stats={[

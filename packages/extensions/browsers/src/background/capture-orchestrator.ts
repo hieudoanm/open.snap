@@ -2,7 +2,7 @@ import {
   axisPositions,
   approximateDataUrlBytes,
   buildFilename,
-  clampQuality
+  clampQuality,
 } from '../shared/capture-utils';
 import type {
   BrowserTabLike,
@@ -10,7 +10,7 @@ import type {
   DownloadedFile,
   ImageOptions,
   PageMetrics,
-  StitchResult
+  StitchResult,
 } from '../shared/types';
 import { CaptureRateLimiter } from './rate-limiter';
 import { JobTracker } from './jobs';
@@ -26,9 +26,14 @@ export interface CaptureDependencies {
   ): Promise<string>;
   downloadObjectUrl(objectUrl: string, filename: string): Promise<number>;
   ensureOffscreen(): Promise<void>;
-  sendOffscreen(message: Record<string, unknown>): Promise<Record<string, unknown>>;
+  sendOffscreen(
+    message: Record<string, unknown>
+  ): Promise<Record<string, unknown>>;
   injectContent(tabId: number): Promise<void>;
-  sendContent(tabId: number, message: Record<string, unknown>): Promise<Record<string, unknown>>;
+  sendContent(
+    tabId: number,
+    message: Record<string, unknown>
+  ): Promise<Record<string, unknown>>;
 }
 
 export class CaptureOrchestrator {
@@ -44,10 +49,14 @@ export class CaptureOrchestrator {
     await this.dependencies.ensureOffscreen();
     const format = options.format === 'jpeg' ? 'jpeg' : 'png';
     const dataUrl = await this.captureVisibleFrame(tab, options);
-    const filename = buildFilename(tab, 'visible-photo', format === 'jpeg' ? 'jpg' : 'png');
+    const filename = buildFilename(
+      tab,
+      'visible-photo',
+      format === 'jpeg' ? 'jpg' : 'png'
+    );
     const blobUrl = await this.dependencies.sendOffscreen({
       type: 'blob-url-from-data-url',
-      dataUrl
+      dataUrl,
     });
     const downloadId = await this.dependencies.downloadObjectUrl(
       String(blobUrl.objectUrl),
@@ -57,25 +66,37 @@ export class CaptureOrchestrator {
     return {
       downloadId,
       bytes: Number(blobUrl.bytes) || approximateDataUrlBytes(dataUrl),
-      message: 'Visible screenshot saved to Downloads'
+      message: 'Visible screenshot saved to Downloads',
     };
   }
 
-  async captureFullPhoto(options: ImageOptions): Promise<StitchResult & { message: string }> {
+  async captureFullPhoto(
+    options: ImageOptions
+  ): Promise<StitchResult & { message: string }> {
     this.jobs.assertIdleForCapture();
     const tab = await this.dependencies.getActiveTab();
     await this.dependencies.ensureOffscreen();
     await this.dependencies.injectContent(tab.id);
 
-    const prepared = await this.dependencies.sendContent(tab.id, { type: 'capture-prepare' });
+    const prepared = await this.dependencies.sendContent(tab.id, {
+      type: 'capture-prepare',
+    });
     let metrics = prepared.metrics as PageMetrics;
     if (options.warm) {
-      const warmed = await this.dependencies.sendContent(tab.id, { type: 'capture-warm' });
+      const warmed = await this.dependencies.sendContent(tab.id, {
+        type: 'capture-warm',
+      });
       metrics = warmed.metrics as PageMetrics;
     }
 
-    const horizontalPositions = axisPositions(metrics.maxX, metrics.viewportWidth);
-    const verticalPositions = axisPositions(metrics.maxY, metrics.viewportHeight);
+    const horizontalPositions = axisPositions(
+      metrics.maxX,
+      metrics.viewportWidth
+    );
+    const verticalPositions = axisPositions(
+      metrics.maxY,
+      metrics.viewportHeight
+    );
     const totalTiles = horizontalPositions.length * verticalPositions.length;
     if (totalTiles > MAX_FULL_PAGE_TILES) {
       await this.dependencies
@@ -85,13 +106,17 @@ export class CaptureOrchestrator {
     }
 
     const format = options.format === 'jpeg' ? 'jpeg' : 'png';
-    const filename = buildFilename(tab, 'full-page-photo', format === 'jpeg' ? 'jpg' : 'png');
+    const filename = buildFilename(
+      tab,
+      'full-page-photo',
+      format === 'jpeg' ? 'jpg' : 'png'
+    );
     const job: CaptureJob = {
       kind: 'full-photo',
       tabId: tab.id,
       startedAt: Date.now(),
       done: 0,
-      total: totalTiles
+      total: totalTiles,
     };
     this.jobs.beginCapture(job);
 
@@ -104,7 +129,7 @@ export class CaptureOrchestrator {
         viewportHeight: metrics.viewportHeight,
         format,
         quality: clampQuality(options.quality),
-        filename
+        filename,
       });
 
       let index = 0;
@@ -114,7 +139,7 @@ export class CaptureOrchestrator {
             type: 'capture-scroll',
             x,
             y,
-            hideFixed: index > 0
+            hideFixed: index > 0,
           });
           const dataUrl = await this.captureVisibleFrame(tab, options);
           const scrolledMetrics = scrolled.metrics as PageMetrics;
@@ -122,7 +147,7 @@ export class CaptureOrchestrator {
             type: 'add-stitch-frame',
             dataUrl,
             x: scrolledMetrics.x,
-            y: scrolledMetrics.y
+            y: scrolledMetrics.y,
           });
           index += 1;
           this.jobs.updateCapture(index);
@@ -130,7 +155,7 @@ export class CaptureOrchestrator {
       }
 
       const result = (await this.dependencies.sendOffscreen({
-        type: 'finish-stitch'
+        type: 'finish-stitch',
       })) as unknown as StitchResult;
       const downloadId = await this.dependencies.downloadObjectUrl(
         String(result.objectUrl),
@@ -140,7 +165,7 @@ export class CaptureOrchestrator {
         ...result,
         objectUrl: undefined,
         downloadId,
-        message: `Full-page screenshot saved to Downloads (${result.width}×${result.height})`
+        message: `Full-page screenshot saved to Downloads (${result.width}×${result.height})`,
       };
     } catch (error) {
       await this.dependencies
@@ -155,17 +180,26 @@ export class CaptureOrchestrator {
     }
   }
 
-  private async captureVisibleFrame(tab: BrowserTabLike, options: ImageOptions): Promise<string> {
+  private async captureVisibleFrame(
+    tab: BrowserTabLike,
+    options: ImageOptions
+  ): Promise<string> {
     await this.dependencies.assertTabStillActive(tab.id);
     await this.rateLimiter.wait();
 
     const format = options.format === 'jpeg' ? 'jpeg' : 'png';
-    const imageDetails: { format: 'png' | 'jpeg'; quality?: number } = { format };
-    if (format === 'jpeg') imageDetails.quality = Math.round(clampQuality(options.quality) * 100);
+    const imageDetails: { format: 'png' | 'jpeg'; quality?: number } = {
+      format,
+    };
+    if (format === 'jpeg')
+      imageDetails.quality = Math.round(clampQuality(options.quality) * 100);
 
     let dataUrl: string;
     try {
-      dataUrl = await this.dependencies.captureVisibleTab(tab.windowId, imageDetails);
+      dataUrl = await this.dependencies.captureVisibleTab(
+        tab.windowId,
+        imageDetails
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       throw new Error(`The browser refused to capture this tab: ${message}`);

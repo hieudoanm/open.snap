@@ -2,20 +2,25 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   MAX_SCAN_DURATION_MS,
   VideoOrchestrator,
-  type VideoDependencies
-} from '../../src/background/video-orchestrator';
-import { JobTracker } from '../../src/background/jobs';
-import type { RecordingJob } from '../../src/shared/types';
+  type VideoDependencies,
+} from '../video-orchestrator';
+import { JobTracker } from '../jobs';
+import type { RecordingJob } from '../../shared/types';
 
 const TAB = { id: 5, windowId: 2, title: 'Video Page' };
 
-function makeDeps(overrides: Partial<VideoDependencies> = {}): VideoDependencies {
+function makeDeps(
+  overrides: Partial<VideoDependencies> = {}
+): VideoDependencies {
   return {
     getActiveTab: vi.fn(async () => TAB) as never,
     assertTabStillActive: vi.fn(async () => TAB) as never,
     ensureOffscreen: vi.fn(async () => undefined) as never,
     getMediaStreamId: vi.fn(async () => 'stream-1') as never,
-    sendOffscreen: vi.fn(async () => ({ mimeType: 'video/webm', objectUrl: 'blob:rec' })) as never,
+    sendOffscreen: vi.fn(async () => ({
+      mimeType: 'video/webm',
+      objectUrl: 'blob:rec',
+    })) as never,
     injectContent: vi.fn(async () => undefined) as never,
     sendContent: vi.fn(async () => ({ metrics: { maxY: 0 } })) as never,
     downloadObjectUrl: vi.fn(async () => 77) as never,
@@ -24,7 +29,7 @@ function makeDeps(overrides: Partial<VideoDependencies> = {}): VideoDependencies
     randomId: vi.fn(() => 'job-1') as never,
     now: vi.fn(() => 1000) as never,
     sleep: vi.fn(async () => undefined) as never,
-    ...overrides
+    ...overrides,
   };
 }
 
@@ -37,7 +42,9 @@ describe('VideoOrchestrator.startVideo', () => {
   it('starts a visible recording and persists state', async () => {
     const deps = makeDeps();
     const { orchestrator, jobs } = makeOrchestrator(deps);
-    const { job, message } = await orchestrator.startVideo('visible', { scanSpeed: 900 });
+    const { job, message } = await orchestrator.startVideo('visible', {
+      scanSpeed: 900,
+    });
 
     expect(message).toBe('Tab recording started');
     expect(job).toMatchObject({
@@ -47,7 +54,7 @@ describe('VideoOrchestrator.startVideo', () => {
       title: 'Video Page',
       scanSpeed: 900,
       mimeType: 'video/webm',
-      filename: expect.stringContaining('visible-video')
+      filename: expect.stringContaining('visible-video'),
     });
     expect(jobs.recording?.id).toBe('job-1');
     expect(deps.persistRecordingJob).toHaveBeenCalledWith(job);
@@ -67,7 +74,9 @@ describe('VideoOrchestrator.startVideo', () => {
     expect(job.scanSpeed).toBe(650);
     expect(deps.injectContent).toHaveBeenCalledWith(5);
     await vi.waitFor(() =>
-      expect(deps.sendContent).toHaveBeenCalledWith(5, { type: 'video-scan-prepare' })
+      expect(deps.sendContent).toHaveBeenCalledWith(5, {
+        type: 'video-scan-prepare',
+      })
     );
   });
 
@@ -77,16 +86,28 @@ describe('VideoOrchestrator.startVideo', () => {
 
     // concurrent start
     const first = orchestrator.startVideo('visible', {});
-    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow('already starting');
+    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow(
+      'already starting'
+    );
     await first;
 
     // recording in progress
-    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow('already in progress');
+    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow(
+      'already in progress'
+    );
     jobs.finishRecording();
 
     // capture in progress
-    jobs.beginCapture({ kind: 'full-photo', tabId: 1, startedAt: 1, done: 0, total: 1 });
-    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow('screenshot capture');
+    jobs.beginCapture({
+      kind: 'full-photo',
+      tabId: 1,
+      startedAt: 1,
+      done: 0,
+      total: 1,
+    });
+    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow(
+      'screenshot capture'
+    );
     jobs.finishCapture();
   });
 
@@ -94,7 +115,7 @@ describe('VideoOrchestrator.startVideo', () => {
     const deps = makeDeps({
       getMediaStreamId: vi.fn(async () => {
         throw new Error('no tabCapture');
-      }) as never
+      }) as never,
     });
     const { orchestrator } = makeOrchestrator(deps);
     await expect(orchestrator.startVideo('visible', {})).rejects.toThrow(
@@ -107,16 +128,24 @@ describe('VideoOrchestrator.startVideo', () => {
       getMediaStreamId: vi.fn(async () => {
         // eslint-disable-next-line @typescript-eslint/only-throw-error
         throw 'denied';
-      }) as never
+      }) as never,
     });
     const { orchestrator } = makeOrchestrator(deps);
-    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow('denied');
+    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow(
+      'denied'
+    );
   });
 
   it('resets the starting flag after a failure', async () => {
-    const deps = makeDeps({ getActiveTab: vi.fn(async () => Promise.reject(new Error('no tab'))) as never });
+    const deps = makeDeps({
+      getActiveTab: vi.fn(async () =>
+        Promise.reject(new Error('no tab'))
+      ) as never,
+    });
     const { orchestrator } = makeOrchestrator(deps);
-    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow('no tab');
+    await expect(orchestrator.startVideo('visible', {})).rejects.toThrow(
+      'no tab'
+    );
     deps.getActiveTab = vi.fn(async () => TAB) as never;
     await expect(orchestrator.startVideo('visible', {})).resolves.toBeDefined();
   });
@@ -146,7 +175,10 @@ describe('VideoOrchestrator.stopVideoRecording', () => {
   it('includes interruption cause in the message', async () => {
     const deps = makeDeps();
     const { orchestrator } = await startedRecording(deps);
-    const result = await orchestrator.stopVideoRecording(undefined, new Error('tab closed'));
+    const result = await orchestrator.stopVideoRecording(
+      undefined,
+      new Error('tab closed')
+    );
     expect(result.message).toContain('after an interruption: tab closed');
   });
 
@@ -164,7 +196,9 @@ describe('VideoOrchestrator.stopVideoRecording', () => {
   it('throws when nothing is recording', async () => {
     const deps = makeDeps();
     const { orchestrator } = makeOrchestrator(deps);
-    await expect(orchestrator.stopVideoRecording()).rejects.toThrow('No recording is in progress.');
+    await expect(orchestrator.stopVideoRecording()).rejects.toThrow(
+      'No recording is in progress.'
+    );
   });
 
   it('rethrows offscreen stop errors', async () => {
@@ -172,20 +206,27 @@ describe('VideoOrchestrator.stopVideoRecording', () => {
       sendOffscreen: vi.fn(async (message: Record<string, unknown>) => {
         if (message.type === 'stop-recording') throw new Error('recorder died');
         return { mimeType: 'video/webm' };
-      }) as never
+      }) as never,
     });
     const { orchestrator } = await startedRecording(deps);
-    await expect(orchestrator.stopVideoRecording()).rejects.toThrow('recorder died');
+    await expect(orchestrator.stopVideoRecording()).rejects.toThrow(
+      'recorder died'
+    );
   });
 
   it('handles stop results without an object url', async () => {
     const deps = makeDeps({
       sendOffscreen: vi.fn(async (message: Record<string, unknown>) => {
         if (message.type === 'stop-recording') {
-          return { bytes: 1234, mimeType: 'video/webm;codecs=vp9', message: 'Custom saved', filename: 'custom.webm' };
+          return {
+            bytes: 1234,
+            mimeType: 'video/webm;codecs=vp9',
+            message: 'Custom saved',
+            filename: 'custom.webm',
+          };
         }
         return { mimeType: 'video/webm' };
-      }) as never
+      }) as never,
     });
     const { orchestrator } = await startedRecording(deps);
     const result = await orchestrator.stopVideoRecording();
@@ -201,7 +242,9 @@ describe('VideoOrchestrator.stopVideoRecording', () => {
     await orchestrator.startVideo('full', {});
     const job = jobs.recording as RecordingJob;
     await orchestrator.stopVideoRecording(job.id);
-    expect(deps.sendContent).toHaveBeenCalledWith(5, { type: 'video-scan-restore' });
+    expect(deps.sendContent).toHaveBeenCalledWith(5, {
+      type: 'video-scan-restore',
+    });
   });
 });
 
@@ -215,8 +258,8 @@ describe('VideoOrchestrator.finishExternallyEndedRecording', () => {
         objectUrl: 'blob:ext',
         filename: 'ext.webm',
         bytes: 55,
-        mimeType: 'video/webm'
-      }
+        mimeType: 'video/webm',
+      },
     });
     expect(result.downloadId).toBe(77);
     expect(result.objectUrl).toBeUndefined();
@@ -248,18 +291,20 @@ describe('full-page scan loop', () => {
     let prepareDone = false;
     const deps = makeDeps({
       now: vi.fn(() => now) as never,
-      sendContent: vi.fn(async (_t: number, message: Record<string, unknown>) => {
-        if (message.type === 'video-scan-prepare') {
-          prepareDone = true;
-          return { metrics: { maxY: 100 } };
+      sendContent: vi.fn(
+        async (_t: number, message: Record<string, unknown>) => {
+          if (message.type === 'video-scan-prepare') {
+            prepareDone = true;
+            return { metrics: { maxY: 100 } };
+          }
+          if (message.type === 'video-scan-scroll') {
+            now += 200; // 0.2s * 650px/s => y grows past maxY quickly
+            return { metrics: { maxY: 100 } };
+          }
+          return {};
         }
-        if (message.type === 'video-scan-scroll') {
-          now += 200; // 0.2s * 650px/s => y grows past maxY quickly
-          return { metrics: { maxY: 100 } };
-        }
-        return {};
-      }) as never,
-      sleep: vi.fn(async () => undefined) as never
+      ) as never,
+      sleep: vi.fn(async () => undefined) as never,
     });
     const { orchestrator } = makeOrchestrator(deps, 60_000);
     await orchestrator.startVideo('full', { scanSpeed: 650 });
@@ -276,13 +321,17 @@ describe('full-page scan loop', () => {
 
   it('stops early when the recording no longer matches', async () => {
     const deps = makeDeps({
-      sendContent: vi.fn(async () => ({ metrics: { maxY: 1_000_000 } })) as never
+      sendContent: vi.fn(async () => ({
+        metrics: { maxY: 1_000_000 },
+      })) as never,
     });
     const { orchestrator, jobs } = makeOrchestrator(deps, 60_000);
     await orchestrator.startVideo('full', {});
     jobs.finishRecording(); // simulate external stop
     await new Promise((resolve) => setTimeout(resolve, 50));
-    const scrollCalls = (deps.sendContent as ReturnType<typeof vi.fn>).mock.calls.filter(
+    const scrollCalls = (
+      deps.sendContent as ReturnType<typeof vi.fn>
+    ).mock.calls.filter(
       ([, m]) => (m as { type: string }).type === 'video-scan-scroll'
     );
     expect(scrollCalls.length).toBeLessThanOrEqual(1);
@@ -292,7 +341,7 @@ describe('full-page scan loop', () => {
     const deps = makeDeps({
       injectContent: vi.fn(async () => {
         throw new Error('cannot inject');
-      }) as never
+      }) as never,
     });
     const { orchestrator } = makeOrchestrator(deps);
     await orchestrator.startVideo('full', {});

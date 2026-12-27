@@ -5,8 +5,8 @@ import {
   Stitcher,
   type StitchCanvasLike,
   type StitchContextLike,
-  type StitcherHost
-} from '../../src/offscreen/stitcher';
+  type StitcherHost,
+} from '../stitcher';
 
 interface FakeCanvas extends StitchCanvasLike {
   ctx: StitchContextLike;
@@ -26,7 +26,7 @@ function makeHost(imageSize = { width: 100, height: 50 }): {
         imageSmoothingQuality: 'low',
         fillStyle: '',
         fillRect: vi.fn(),
-        drawImage: vi.fn()
+        drawImage: vi.fn(),
       };
       const canvas: FakeCanvas = {
         width: 0,
@@ -35,16 +35,16 @@ function makeHost(imageSize = { width: 100, height: 50 }): {
         blob: new Blob(['x'.repeat(100)], { type: 'image/png' }),
         drawn: [],
         getContext: () => ctx,
-        toBlob: vi.fn(async () => canvas.blob)
+        toBlob: vi.fn(async () => canvas.blob),
       };
-      (ctx.drawImage as ReturnType<typeof vi.fn>).mockImplementation((img: unknown) =>
-        canvas.drawn.push(img)
+      (ctx.drawImage as ReturnType<typeof vi.fn>).mockImplementation(
+        (img: unknown) => canvas.drawn.push(img)
       );
       canvases.push(canvas);
       return canvas;
     },
     loadImage: vi.fn(async () => imageSize),
-    createDownloadUrl: vi.fn(() => 'blob:stitched')
+    createDownloadUrl: vi.fn(() => 'blob:stitched'),
   };
   return { host, canvases };
 }
@@ -55,7 +55,7 @@ const PREPARE = {
   viewportWidth: 100,
   viewportHeight: 50,
   format: 'png',
-  quality: 0.9
+  quality: 0.9,
 };
 
 describe('Stitcher.prepare', () => {
@@ -68,7 +68,12 @@ describe('Stitcher.prepare', () => {
   it('clamps dimensions and defaults format/quality', () => {
     const { host } = makeHost();
     const stitcher = new Stitcher(host);
-    stitcher.prepare({ width: 0, height: -5, viewportWidth: 0, viewportHeight: 0 });
+    stitcher.prepare({
+      width: 0,
+      height: -5,
+      viewportWidth: 0,
+      viewportHeight: 0,
+    });
     return stitcher.addFrame({ dataUrl: 'data:,' }).then(() => undefined);
   });
 });
@@ -87,7 +92,11 @@ describe('Stitcher.addFrame', () => {
     const stitcher = new Stitcher(host);
     stitcher.prepare({ ...PREPARE, format: 'jpeg', quality: 0.8 });
 
-    const first = await stitcher.addFrame({ dataUrl: 'data:image/jpeg;base64,AA', x: 0, y: 0 });
+    const first = await stitcher.addFrame({
+      dataUrl: 'data:image/jpeg;base64,AA',
+      x: 0,
+      y: 0,
+    });
     expect(first.frames).toBe(1);
     expect(first.canvasWidth).toBe(400); // pageWidth 200 * scaleX 2
     expect(first.canvasHeight).toBe(200);
@@ -108,13 +117,15 @@ describe('Stitcher.addFrame', () => {
       width: 200_000,
       height: 100_000,
       viewportWidth: 100,
-      viewportHeight: 50
+      viewportHeight: 50,
     });
     await stitcher.addFrame({ dataUrl: 'data:,' });
     expect(Math.max(canvases[0].width, canvases[0].height)).toBeLessThanOrEqual(
       MAX_CANVAS_DIMENSION
     );
-    expect(canvases[0].width * canvases[0].height).toBeLessThanOrEqual(MAX_CANVAS_AREA * 1.01);
+    expect(canvases[0].width * canvases[0].height).toBeLessThanOrEqual(
+      MAX_CANVAS_AREA * 1.01
+    );
   });
 
   it('throws when the canvas context is unavailable', async () => {
@@ -123,7 +134,7 @@ describe('Stitcher.addFrame', () => {
       width: 0,
       height: 0,
       getContext: () => null,
-      toBlob: async () => null
+      toBlob: async () => null,
     });
     const stitcher = new Stitcher(host);
     stitcher.prepare(PREPARE);
@@ -156,7 +167,9 @@ describe('Stitcher.finish', () => {
     expect(result.width).toBeGreaterThan(0);
 
     // job cleared
-    await expect(stitcher.addFrame({ dataUrl: 'data:,' })).rejects.toThrow('not ready');
+    await expect(stitcher.addFrame({ dataUrl: 'data:,' })).rejects.toThrow(
+      'not ready'
+    );
   });
 
   it('returns jpeg mime type', async () => {
@@ -180,7 +193,12 @@ describe('Stitcher.finish', () => {
   it('reports downscaled=true when fit scale < 1', async () => {
     const { host } = makeHost({ width: 8000, height: 4000 });
     const stitcher = new Stitcher(host);
-    stitcher.prepare({ width: 200_000, height: 100_000, viewportWidth: 100, viewportHeight: 50 });
+    stitcher.prepare({
+      width: 200_000,
+      height: 100_000,
+      viewportWidth: 100,
+      viewportHeight: 50,
+    });
     await stitcher.addFrame({ dataUrl: 'data:,' });
     const result = await stitcher.finish();
     expect(result.downscaled).toBe(true);

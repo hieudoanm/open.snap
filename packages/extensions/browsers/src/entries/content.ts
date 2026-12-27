@@ -1,7 +1,8 @@
-import { FixedElementHider } from "../content/fixed-elements";
-import { PageCaptureController } from "../content/page-controller";
-import { installRuntimeMessageHandler } from "../shared/messaging";
-import type { PageMetrics } from "../shared/types";
+import { FixedElementHider } from '../content/fixed-elements';
+import { mountSnapWidget, OPEN_SNAP_WIDGET_ID } from '../content/widget';
+import { PageCaptureController } from '../content/page-controller';
+import { installRuntimeMessageHandler } from '../shared/messaging';
+import type { PageMetrics } from '../shared/types';
 
 declare global {
   interface Window {
@@ -13,7 +14,7 @@ if (!window.__openSnapContentScript) {
   window.__openSnapContentScript = true;
 
   let originalDocumentScrollBehavior: string | null = null;
-  let originalBodyScrollBehavior = "";
+  let originalBodyScrollBehavior = '';
   const fixedElementHider = new FixedElementHider();
 
   const sleep = (milliseconds: number): Promise<void> =>
@@ -27,22 +28,22 @@ if (!window.__openSnapContentScript) {
       documentElement?.clientWidth || 0,
       body?.scrollWidth || 0,
       body?.clientWidth || 0,
-      window.innerWidth || 0,
+      window.innerWidth || 0
     );
     const height = Math.max(
       documentElement?.scrollHeight || 0,
       documentElement?.clientHeight || 0,
       body?.scrollHeight || 0,
       body?.clientHeight || 0,
-      window.innerHeight || 0,
+      window.innerHeight || 0
     );
     const viewportWidth = Math.max(
       1,
-      window.innerWidth || documentElement.clientWidth || 1,
+      window.innerWidth || documentElement.clientWidth || 1
     );
     const viewportHeight = Math.max(
       1,
-      window.innerHeight || documentElement.clientHeight || 1,
+      window.innerHeight || documentElement.clientHeight || 1
     );
 
     return {
@@ -62,14 +63,14 @@ if (!window.__openSnapContentScript) {
     if (originalDocumentScrollBehavior !== null) return;
     originalDocumentScrollBehavior =
       document.documentElement.style.scrollBehavior;
-    originalBodyScrollBehavior = document.body?.style.scrollBehavior || "";
+    originalBodyScrollBehavior = document.body?.style.scrollBehavior || '';
     document.documentElement.style.setProperty(
-      "scroll-behavior",
-      "auto",
-      "important",
+      'scroll-behavior',
+      'auto',
+      'important'
     );
     if (document.body)
-      document.body.style.setProperty("scroll-behavior", "auto", "important");
+      document.body.style.setProperty('scroll-behavior', 'auto', 'important');
   }
 
   function restoreSmoothScrolling(): void {
@@ -79,7 +80,7 @@ if (!window.__openSnapContentScript) {
     if (document.body)
       document.body.style.scrollBehavior = originalBodyScrollBehavior;
     originalDocumentScrollBehavior = null;
-    originalBodyScrollBehavior = "";
+    originalBodyScrollBehavior = '';
   }
 
   async function settleAfterScroll(delay = 70): Promise<void> {
@@ -108,27 +109,33 @@ if (!window.__openSnapContentScript) {
   });
 
   async function handleContentMessage(
-    message: Record<string, unknown>,
+    message: Record<string, unknown>
   ): Promise<Record<string, unknown>> {
     switch (message.type) {
-      case "capture-prepare":
+      case 'mount-widget': {
+        if (document.getElementById(OPEN_SNAP_WIDGET_ID))
+          return { mounted: false };
+        mountSnapWidget();
+        return { mounted: true };
+      }
+      case 'capture-prepare':
         return controller.prepareCapture();
-      case "capture-warm":
+      case 'capture-warm':
         return controller.warmCapture();
-      case "capture-scroll":
+      case 'capture-scroll':
         return controller.scrollForCapture(message);
-      case "capture-restore":
+      case 'capture-restore':
         return controller.restoreCapture();
-      case "video-scan-prepare":
+      case 'video-scan-prepare':
         return controller.prepareVideoScan();
-      case "video-scan-scroll":
+      case 'video-scan-scroll':
         return controller.scrollVideoScan(message);
-      case "video-scan-restore":
+      case 'video-scan-restore':
         return controller.restoreVideoScan();
       default:
         throw new Error(`Unknown content command: ${String(message.type)}`);
     }
   }
 
-  installRuntimeMessageHandler("content", handleContentMessage);
+  installRuntimeMessageHandler('content', handleContentMessage);
 }

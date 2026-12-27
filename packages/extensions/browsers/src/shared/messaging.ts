@@ -1,4 +1,4 @@
-import type { ExtensionResponse } from "./types";
+import type { ExtensionResponse } from './types';
 
 type RuntimeMessage = Record<string, unknown>;
 type SendResponse = (response: ExtensionResponse) => void;
@@ -21,7 +21,7 @@ function errorMessage(error: unknown): string {
 
 function responseFailure(response?: ExtensionResponse): Error {
   return new Error(
-    response?.error || "The extension worker did not complete the operation.",
+    response?.error || 'The extension worker did not complete the operation.'
   );
 }
 
@@ -32,19 +32,19 @@ export function sendRuntimeMessage(
     get lastError() {
       return chrome.runtime.lastError;
     },
-  },
+  }
 ): Promise<ExtensionResponse> {
   return new Promise((resolve, reject) => {
     (
       runtime.sendMessage as (
         value: RuntimeMessage,
-        callback: (response?: ExtensionResponse) => void,
+        callback: (response?: ExtensionResponse) => void
       ) => void
     )(message, (response) => {
       const runtimeError = chromeLike.lastError;
       if (runtimeError) {
         reject(
-          new Error(runtimeError.message || "Extension messaging failed."),
+          new Error(runtimeError.message || 'Extension messaging failed.')
         );
         return;
       }
@@ -65,20 +65,20 @@ export function sendTabMessage(
     get lastError() {
       return chrome.runtime.lastError;
     },
-  },
+  }
 ): Promise<ExtensionResponse> {
   return new Promise((resolve, reject) => {
     (
       tabs.sendMessage as (
         id: number,
         value: RuntimeMessage,
-        callback: (response?: ExtensionResponse) => void,
+        callback: (response?: ExtensionResponse) => void
       ) => void
-    )(tabId, { target: "content", ...message }, (response) => {
+    )(tabId, { target: 'content', ...message }, (response) => {
       const runtimeError = chromeLike.lastError;
       if (runtimeError) {
         reject(
-          new Error(runtimeError.message || "Content-script messaging failed."),
+          new Error(runtimeError.message || 'Content-script messaging failed.')
         );
         return;
       }
@@ -93,7 +93,7 @@ export function sendTabMessage(
 
 export function installRuntimeMessageHandler(
   target: string,
-  handler: (message: RuntimeMessage) => Promise<Record<string, unknown>>,
+  handler: (message: RuntimeMessage) => Promise<Record<string, unknown>>
 ): void {
   chrome.runtime.onMessage.addListener(
     (message: RuntimeMessage, _sender, sendResponse: SendResponse) => {
@@ -101,9 +101,9 @@ export function installRuntimeMessageHandler(
       handler(message)
         .then((result) => sendResponse({ ok: true, ...result }))
         .catch((error) =>
-          sendResponse({ ok: false, error: errorMessage(error) }),
+          sendResponse({ ok: false, error: errorMessage(error) })
         );
       return true;
-    },
+    }
   );
 }

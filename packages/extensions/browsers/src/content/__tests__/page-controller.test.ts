@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   PageCaptureController,
-  type PageControllerHost
-} from '../../src/content/page-controller';
-import type { PageMetrics } from '../../src/shared/types';
+  type PageControllerHost,
+} from '../page-controller';
+import type { PageMetrics } from '../../shared/types';
 
 function metrics(overrides: Partial<PageMetrics> = {}): PageMetrics {
   return {
@@ -16,7 +16,7 @@ function metrics(overrides: Partial<PageMetrics> = {}): PageMetrics {
     maxX: 0,
     maxY: 0,
     devicePixelRatio: 1,
-    ...overrides
+    ...overrides,
   };
 }
 
@@ -30,7 +30,7 @@ function makeHost(current: PageMetrics = metrics()) {
     restoreRepeatedFixedElements: vi.fn(),
     hiddenFixedCount: vi.fn(() => 2),
     settleAfterScroll: vi.fn(async () => undefined),
-    sleep: vi.fn(async () => undefined)
+    sleep: vi.fn(async () => undefined),
   };
   return host;
 }
@@ -61,7 +61,9 @@ describe('PageCaptureController.warmCapture', () => {
   });
 
   it('uses current position when prepareCapture was not called', async () => {
-    const host = makeHost(metrics({ x: 5, y: 7, maxY: 500, viewportHeight: 800 }));
+    const host = makeHost(
+      metrics({ x: 5, y: 7, maxY: 500, viewportHeight: 800 })
+    );
     const controller = new PageCaptureController(host);
     const result = await controller.warmCapture();
     expect(result.warmedPositions).toBe(2); // positions 0 and maxY=500
@@ -80,7 +82,11 @@ describe('PageCaptureController.scrollForCapture', () => {
   it('scrolls to the requested position and hides fixed elements', async () => {
     const host = makeHost();
     const controller = new PageCaptureController(host);
-    const result = await controller.scrollForCapture({ x: 100, y: 200, hideFixed: true });
+    const result = await controller.scrollForCapture({
+      x: 100,
+      y: 200,
+      hideFixed: true,
+    });
 
     expect(host.scrollTo).toHaveBeenCalledWith(100, 200);
     expect(host.hideRepeatedFixedElements).toHaveBeenCalled();

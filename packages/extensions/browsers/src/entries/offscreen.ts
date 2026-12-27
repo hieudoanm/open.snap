@@ -1,16 +1,16 @@
-import { RecorderManager } from "../offscreen/recorder-manager";
+import { RecorderManager } from '../offscreen/recorder-manager';
 import type {
   RecorderLike,
   RecorderStream,
-} from "../offscreen/recorder-manager";
-import { Stitcher } from "../offscreen/stitcher";
+} from '../offscreen/recorder-manager';
+import { Stitcher } from '../offscreen/stitcher';
 import type {
   StitchCanvasLike,
   StitchContextLike,
   StitchImageLike,
-} from "../offscreen/stitcher";
-import { installRuntimeMessageHandler } from "../shared/messaging";
-import type { RecordingResult } from "../shared/types";
+} from '../offscreen/stitcher';
+import { installRuntimeMessageHandler } from '../shared/messaging';
+import type { RecordingResult } from '../shared/types';
 
 function createDownloadUrl(blob: Blob): string {
   const objectUrl = URL.createObjectURL(blob);
@@ -23,7 +23,7 @@ function loadImage(dataUrl: string): Promise<StitchImageLike> {
     const image = new Image();
     image.onload = () => resolve(image);
     image.onerror = () =>
-      reject(new Error("Could not decode a captured frame."));
+      reject(new Error('Could not decode a captured frame.'));
     image.src = dataUrl;
   });
 }
@@ -58,7 +58,7 @@ function contextAdapter(context: CanvasRenderingContext2D): StitchContextLike {
 }
 
 function createCanvas(): StitchCanvasLike {
-  const canvas = document.createElement("canvas");
+  const canvas = document.createElement('canvas');
   return {
     get width() {
       return canvas.width;
@@ -73,7 +73,7 @@ function createCanvas(): StitchCanvasLike {
       canvas.height = value;
     },
     getContext() {
-      const context = canvas.getContext("2d");
+      const context = canvas.getContext('2d');
       return context ? contextAdapter(context) : null;
     },
     toBlob(type, quality) {
@@ -104,21 +104,21 @@ function notifyRecordingEnded(message: {
   result?: RecordingResult;
   error?: string;
 }): void {
-  window.location.hash = "";
+  window.location.hash = '';
   void chrome.runtime
-    .sendMessage({ target: "background", type: "recording-ended", ...message })
+    .sendMessage({ target: 'background', type: 'recording-ended', ...message })
     .catch(() => undefined);
 }
 
 const recorderManager = new RecorderManager({
   getUserMedia: async (constraints) =>
     navigator.mediaDevices.getUserMedia(
-      constraints as unknown as MediaStreamConstraints,
+      constraints as unknown as MediaStreamConstraints
     ) as unknown as RecorderStream,
   createRecorder: (stream, options) =>
     new MediaRecorder(
       stream as unknown as MediaStream,
-      options,
+      options
     ) as unknown as RecorderLike,
   isTypeSupported: (mimeType) => MediaRecorder.isTypeSupported(mimeType),
   connectAudio,
@@ -127,7 +127,7 @@ const recorderManager = new RecorderManager({
 });
 
 async function blobUrlFromDataUrl(
-  message: Record<string, unknown>,
+  message: Record<string, unknown>
 ): Promise<Record<string, unknown>> {
   const response = await fetch(String(message.dataUrl));
   const blob = await response.blob();
@@ -139,10 +139,10 @@ async function blobUrlFromDataUrl(
 }
 
 async function handleOffscreenMessage(
-  message: Record<string, unknown>,
+  message: Record<string, unknown>
 ): Promise<Record<string, unknown>> {
   switch (message.type) {
-    case "prepare-stitch":
+    case 'prepare-stitch':
       return stitcher.prepare(
         message as {
           width: number;
@@ -151,32 +151,32 @@ async function handleOffscreenMessage(
           viewportHeight: number;
           format?: string;
           quality?: number;
-        },
+        }
       );
-    case "add-stitch-frame":
+    case 'add-stitch-frame':
       return stitcher.addFrame(
-        message as { dataUrl: string; x?: number; y?: number },
+        message as { dataUrl: string; x?: number; y?: number }
       );
-    case "finish-stitch":
+    case 'finish-stitch':
       return stitcher.finish();
-    case "cancel-stitch":
+    case 'cancel-stitch':
       return stitcher.cancel();
-    case "blob-url-from-data-url":
+    case 'blob-url-from-data-url':
       return blobUrlFromDataUrl(message);
-    case "start-recording": {
+    case 'start-recording': {
       const result = await recorderManager.start(
         message as {
           streamId: string;
           filename?: string;
           videoBitsPerSecond?: number;
-        },
+        }
       );
-      window.location.hash = "recording";
+      window.location.hash = 'recording';
       return result;
     }
-    case "stop-recording": {
+    case 'stop-recording': {
       const result = await recorderManager.stop();
-      window.location.hash = "";
+      window.location.hash = '';
       return result as unknown as Record<string, unknown>;
     }
     default:
@@ -184,4 +184,4 @@ async function handleOffscreenMessage(
   }
 }
 
-installRuntimeMessageHandler("offscreen", handleOffscreenMessage);
+installRuntimeMessageHandler('offscreen', handleOffscreenMessage);

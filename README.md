@@ -5,9 +5,9 @@ videos.
 
 ## Screenshots
 
-| Extension popup                                                                        | Landing                                       |
-| -------------------------------------------------------------------------------------- | --------------------------------------------- |
-| ![Open Snap popup — visible/full-page pictures and scan videos](assets/demo/popup.png) | ![Open Snap landing](assets/demo/landing.png) |
+| Extension widget                                                                        | Landing                                       |
+| --------------------------------------------------------------------------------------- | --------------------------------------------- |
+| ![Open Snap widget — visible/full-page pictures and scan videos](assets/demo/popup.png) | ![Open Snap landing](assets/demo/landing.png) |
 
 ## Features
 
@@ -71,18 +71,19 @@ manually.
 - The service worker (`src/entries/background.ts`) orchestrates capture jobs,
   downloads, tab access, and state.
 - The content script (`src/entries/content.ts`) measures pages, scrolls them,
-  warms lazy content, hides repeated fixed/sticky elements after the first
-  image tile, and restores the page.
+  warms lazy content, hides repeated fixed/sticky elements after the first image
+  tile, and restores the page.
 - The offscreen document (`src/entries/offscreen.ts`) stitches image tiles on a
   canvas and runs `MediaRecorder`. Offscreen documents only have access to
   `chrome.runtime`, so they mint blob URLs and the service worker performs
   downloads through `chrome.downloads`.
-- The popup (`src/entries/popup.ts`) provides the capture controls and live
-  state.
+- Clicking the toolbar action injects the content script, which mounts a
+  floating in-page widget (`src/content/widget.ts`) providing the capture
+  controls and live state — the extension has no popup.
 
 Full-page pictures are necessarily viewport composites because
-`chrome.tabs.captureVisibleTab` can only photograph visible pixels. Likewise,
-an entire-page video is a video scan of the visible tab while scrolling; pixels
+`chrome.tabs.captureVisibleTab` can only photograph visible pixels. Likewise, an
+entire-page video is a video scan of the visible tab while scrolling; pixels
 outside the viewport cannot be recorded simultaneously by the browser.
 
 ## Permissions

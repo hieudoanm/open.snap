@@ -36,4 +36,5 @@ pnpm --filter @open-snap/browser icons           # regenerate toolbar PNGs
 
 `pnpm typecheck` + `pnpm test` + `pnpm build` green. For behavioral validation,
 load `packages/extensions/browsers/dist/open-snap` at `chrome://extensions` and
-test all four popup actions on a normal HTTPS page.
+click the toolbar action and test all four widget actions on a normal HTTPS
+page.

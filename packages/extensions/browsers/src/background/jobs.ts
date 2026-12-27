@@ -6,7 +6,8 @@ export class JobTracker {
 
   assertIdleForCapture(): void {
     if (this.captureJob) throw new Error('Another capture is already running.');
-    if (this.recordingJob) throw new Error('Stop the active recording before taking a screenshot.');
+    if (this.recordingJob)
+      throw new Error('Stop the active recording before taking a screenshot.');
   }
 
   beginCapture(job: CaptureJob): void {
@@ -23,8 +24,10 @@ export class JobTracker {
   }
 
   beginRecording(job: RecordingJob): void {
-    if (this.captureJob) throw new Error('Wait for the screenshot capture to finish first.');
-    if (this.recordingJob) throw new Error('A recording is already in progress.');
+    if (this.captureJob)
+      throw new Error('Wait for the screenshot capture to finish first.');
+    if (this.recordingJob)
+      throw new Error('A recording is already in progress.');
     this.recordingJob = job;
   }
 

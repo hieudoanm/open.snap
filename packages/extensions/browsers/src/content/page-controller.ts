@@ -1,4 +1,4 @@
-import type { PageMetrics } from "../shared/types";
+import type { PageMetrics } from '../shared/types';
 
 export interface Point {
   x: number;
@@ -81,7 +81,7 @@ export class PageCaptureController {
     if (this.captureOriginalScroll) {
       this.host.scrollTo(
         this.captureOriginalScroll.x,
-        this.captureOriginalScroll.y,
+        this.captureOriginalScroll.y
       );
     }
     this.host.restoreSmoothScrolling();

@@ -5,8 +5,8 @@ export class CaptureRateLimiter {
     private readonly intervalMs = 520,
     private readonly now: () => number = () => Date.now(),
     private readonly sleep: (milliseconds: number) => Promise<void> = (
-      milliseconds,
-    ) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
+      milliseconds
+    ) => new Promise((resolve) => setTimeout(resolve, milliseconds))
   ) {}
 
   async wait(): Promise<void> {

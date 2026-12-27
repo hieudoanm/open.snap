@@ -11,13 +11,13 @@ export class FixedElementHider {
     if (this.hiddenElements.length) return this.hiddenElements.length;
     const viewportArea = Math.max(1, viewportWidth * viewportHeight);
     const elements = document.body
-      ? Array.from(document.body.querySelectorAll<HTMLElement>("*"))
+      ? Array.from(document.body.querySelectorAll<HTMLElement>('*'))
       : [];
 
     for (const element of elements) {
       const style = window.getComputedStyle(element);
-      if (style.position !== "fixed" && style.position !== "sticky") continue;
-      if (style.display === "none" || style.visibility === "hidden") continue;
+      if (style.position !== 'fixed' && style.position !== 'sticky') continue;
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
 
       const rect = element.getBoundingClientRect();
       if (!rect.width || !rect.height) continue;
@@ -27,9 +27,9 @@ export class FixedElementHider {
       this.hiddenElements.push({
         element,
         visibility: element.style.visibility,
-        priority: element.style.getPropertyPriority("visibility"),
+        priority: element.style.getPropertyPriority('visibility'),
       });
-      element.style.setProperty("visibility", "hidden", "important");
+      element.style.setProperty('visibility', 'hidden', 'important');
     }
     return this.hiddenElements.length;
   }
@@ -38,9 +38,9 @@ export class FixedElementHider {
     for (const record of this.hiddenElements) {
       if (record.priority) {
         record.element.style.setProperty(
-          "visibility",
+          'visibility',
           record.visibility,
-          record.priority,
+          record.priority
         );
       } else {
         record.element.style.visibility = record.visibility;

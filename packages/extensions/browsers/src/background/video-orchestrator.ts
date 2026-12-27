@@ -4,7 +4,7 @@ import type {
   RecordingJob,
   RecordingResult,
   VideoMode,
-  VideoOptions
+  VideoOptions,
 } from '../shared/types';
 import { JobTracker } from './jobs';
 
@@ -15,9 +15,14 @@ export interface VideoDependencies {
   assertTabStillActive(tabId: number): Promise<BrowserTabLike>;
   ensureOffscreen(): Promise<void>;
   getMediaStreamId(tabId: number): Promise<string>;
-  sendOffscreen(message: Record<string, unknown>): Promise<Record<string, unknown>>;
+  sendOffscreen(
+    message: Record<string, unknown>
+  ): Promise<Record<string, unknown>>;
   injectContent(tabId: number): Promise<void>;
-  sendContent(tabId: number, message: Record<string, unknown>): Promise<Record<string, unknown>>;
+  sendContent(
+    tabId: number,
+    message: Record<string, unknown>
+  ): Promise<Record<string, unknown>>;
   downloadObjectUrl(objectUrl: string, filename: string): Promise<number>;
   persistRecordingJob(job: RecordingJob | null): Promise<void>;
   updateRecordingBadge(recording: boolean): Promise<void>;
@@ -46,8 +51,10 @@ export class VideoOrchestrator {
     this.startingVideo = true;
 
     try {
-      if (this.jobs.capture) throw new Error('Wait for the screenshot capture to finish first.');
-      if (this.jobs.recording) throw new Error('A recording is already in progress.');
+      if (this.jobs.capture)
+        throw new Error('Wait for the screenshot capture to finish first.');
+      if (this.jobs.recording)
+        throw new Error('A recording is already in progress.');
 
       const tab = await this.dependencies.getActiveTab();
       await this.dependencies.ensureOffscreen();
@@ -69,7 +76,7 @@ export class VideoOrchestrator {
         type: 'start-recording',
         streamId,
         filename,
-        videoBitsPerSecond: options.videoBitsPerSecond
+        videoBitsPerSecond: options.videoBitsPerSecond,
       });
 
       const job: RecordingJob = {
@@ -80,7 +87,7 @@ export class VideoOrchestrator {
         startedAt: this.dependencies.now(),
         scanSpeed: clampScanSpeed(options.scanSpeed),
         mimeType: String(started.mimeType || 'video/webm'),
-        filename
+        filename,
       };
       this.jobs.beginRecording(job);
       await this.dependencies.persistRecordingJob(job);
@@ -90,7 +97,10 @@ export class VideoOrchestrator {
 
       return {
         job,
-        message: job.mode === 'full' ? 'Full-page recording started' : 'Tab recording started'
+        message:
+          job.mode === 'full'
+            ? 'Full-page recording started'
+            : 'Tab recording started',
       };
     } finally {
       this.startingVideo = false;
@@ -108,7 +118,7 @@ export class VideoOrchestrator {
         bytes: 0,
         mimeType: current.mimeType || 'video/webm',
         alreadyStopped: true,
-        message: 'The requested recording is no longer active'
+        message: 'The requested recording is no longer active',
       };
     }
     const job = this.jobs.finishRecording() || current;
@@ -119,7 +129,9 @@ export class VideoOrchestrator {
     let result: Record<string, unknown> | null = null;
     let recordingError: unknown = null;
     try {
-      result = await this.dependencies.sendOffscreen({ type: 'stop-recording' });
+      result = await this.dependencies.sendOffscreen({
+        type: 'stop-recording',
+      });
     } catch (error) {
       recordingError = error;
     }
@@ -143,7 +155,7 @@ export class VideoOrchestrator {
       mimeType: String(result?.mimeType || 'video/webm'),
       filename: String(result?.filename || job.filename),
       downloadId,
-      message: `${String(result?.message || 'Recording saved to Downloads')}${suffix}`
+      message: `${String(result?.message || 'Recording saved to Downloads')}${suffix}`,
     };
   }
 
@@ -165,7 +177,7 @@ export class VideoOrchestrator {
     const result = message.result || {
       bytes: 0,
       mimeType: 'video/webm',
-      filename: job?.filename || 'open-snap-recording.webm'
+      filename: job?.filename || 'open-snap-recording.webm',
     };
     const downloadId = result.objectUrl
       ? await this.dependencies.downloadObjectUrl(
@@ -180,7 +192,7 @@ export class VideoOrchestrator {
     try {
       await this.dependencies.injectContent(job.tabId);
       const prepared = await this.dependencies.sendContent(job.tabId, {
-        type: 'video-scan-prepare'
+        type: 'video-scan-prepare',
       });
       const metrics = prepared.metrics as { maxY: number };
       let maxY = metrics.maxY;
@@ -197,7 +209,7 @@ export class VideoOrchestrator {
         const scrolled = await this.dependencies.sendContent(job.tabId, {
           type: 'video-scan-scroll',
           x: 0,
-          y
+          y,
         });
         const scrolledMetrics = scrolled.metrics as { maxY: number };
         maxY = Math.max(maxY, scrolledMetrics.maxY);
@@ -205,7 +217,8 @@ export class VideoOrchestrator {
       }
 
       await this.dependencies.sleep(450);
-      if (this.jobs.matchesRecording(job.id)) await this.stopVideoRecording(job.id);
+      if (this.jobs.matchesRecording(job.id))
+        await this.stopVideoRecording(job.id);
     } catch (error) {
       if (this.jobs.matchesRecording(job.id)) {
         await this.stopVideoRecording(

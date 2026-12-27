@@ -12,17 +12,18 @@ const requiredFiles = [
   'content.js',
   'offscreen.html',
   'offscreen.js',
-  'popup.html',
-  'popup.css',
-  'popup.js'
 ];
 
 for (const file of requiredFiles) {
-  if (!fs.existsSync(path.join(staging, file))) throw new Error(`Missing build output: ${file}`);
+  if (!fs.existsSync(path.join(staging, file)))
+    throw new Error(`Missing build output: ${file}`);
 }
-const manifest = JSON.parse(fs.readFileSync(path.join(staging, 'manifest.json'), 'utf8'));
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(staging, 'manifest.json'), 'utf8')
+);
 for (const icon of Object.values(manifest.icons || {})) {
-  if (!fs.existsSync(path.join(staging, icon))) throw new Error(`Missing icon: ${icon}`);
+  if (!fs.existsSync(path.join(staging, icon)))
+    throw new Error(`Missing icon: ${icon}`);
 }
 
 fs.mkdirSync(path.dirname(artifact), { recursive: true });

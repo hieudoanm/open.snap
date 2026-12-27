@@ -5,20 +5,24 @@ visible/full-page screenshots and visible/full-page scan videos.
 
 ## Structure
 
-- `src/entries/` — the four webpack entry points: `background.ts` (service
+- `src/entries/` — the three webpack entry points: `background.ts` (service
   worker), `content.ts` (injected page helper), `offscreen.ts` (offscreen
-  document), `popup.ts` (toolbar UI).
+  document). There is no popup — clicking the toolbar action injects the content
+  script, which mounts the floating capture widget.
 - `src/background/` — capture orchestration: job state machine, rate-limited
   `captureVisibleTab`, downloads, recording state.
-- `src/content/` — page measurement, scrolling, lazy-content warming, and
-  fixed/sticky element hiding/restoring.
+- `src/content/` — page measurement, scrolling, lazy-content warming,
+  fixed/sticky element hiding/restoring, and `widget.ts` (the floating
+  shadow-DOM capture HUD: photo/video actions, format/quality/warm/scan-speed
+  controls, status + progress).
 - `src/offscreen/` — `stitcher.ts` (canvas tile compositing) and
   `recorder-manager.ts` (`MediaRecorder` lifecycle, audio re-routing).
 - `src/shared/` — `messaging.ts` (typed runtime message protocol) and
   `capture-utils.ts` (filename/dimension helpers).
 - `public/` — static assets copied verbatim into the bundle: `manifest.json`,
-  `popup.html`, `popup.css`, `offscreen.html`, `icons/`.
-- `test/` — Vitest suites mirroring `src/` (jsdom, mocked chrome APIs).
+  `offscreen.html`, `icons/`.
+- `src/**/__tests__/` — Vitest suites colocated with sources (jsdom, mocked
+  chrome APIs).
 - `scripts/package.mjs` — validates the bundle and zips it;
   `scripts/generate_icons.py` regenerates `public/icons/`.
 
@@ -39,13 +43,14 @@ pnpm icons           # regenerate public/icons PNGs (python3, no deps)
 - Offscreen documents only have `chrome.runtime` — all other extension APIs
   (`downloads`, `tabs`, `tabCapture`, `scripting`) stay in the service worker.
   Offscreen code mints blob object URLs; the worker downloads them.
-- `getMediaStreamId` requires a user gesture, so tab capture must be initiated
-  from the popup click chain.
+- `getMediaStreamId` requires a user gesture — capture is initiated from real
+  clicks on the in-page floating widget (page user activation), never
+  programmatically.
 - Full-page image capture is scroll-and-stitch (max 400 tiles, ~2 captures/sec
-  due to Chrome's `captureVisibleTab` rate cap); full-page video is an
-  automatic vertical scan, not simultaneous capture of offscreen pixels.
-- Recording state is recoverable after service-worker restarts via the
-  offscreen document's `location.hash === '#recording'` plus `chrome.storage`.
+  due to Chrome's `captureVisibleTab` rate cap); full-page video is an automatic
+  vertical scan, not simultaneous capture of offscreen pixels.
+- Recording state is recoverable after service-worker restarts via the offscreen
+  document's `location.hash === '#recording'` plus `chrome.storage`.
 - Canvas output is capped (16000px max dimension, ~120M px max area) and
   downscaled beyond that.
 
@@ -54,4 +59,4 @@ pnpm icons           # regenerate public/icons PNGs (python3, no deps)
 `pnpm typecheck && pnpm test:coverage && pnpm build` — all green, coverage
 
 > = 80% on statements/branches/functions/lines. Behavioral check: load
-> `dist/open-snap` unpacked and run all four popup actions on an HTTPS page.
+> `dist/open-snap` unpacked and run all four widget actions on an HTTPS page.

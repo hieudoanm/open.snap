@@ -1,8 +1,8 @@
-import type { RecordingResult } from "../shared/types";
+import type { RecordingResult } from '../shared/types';
 
 export interface RecorderTrack {
   stop(): void;
-  addEventListener?(type: "ended", listener: () => void): void;
+  addEventListener?(type: 'ended', listener: () => void): void;
 }
 
 export interface RecorderStream {
@@ -25,7 +25,7 @@ export interface RecorderHost {
   getUserMedia(constraints: Record<string, unknown>): Promise<RecorderStream>;
   createRecorder(
     stream: RecorderStream,
-    options: Record<string, unknown>,
+    options: Record<string, unknown>
   ): RecorderLike;
   isTypeSupported(mimeType: string): boolean;
   connectAudio(stream: RecorderStream): (() => void) | void;
@@ -40,7 +40,7 @@ export class RecorderManager {
   private recorder: RecorderLike | null = null;
   private stream: RecorderStream | null = null;
   private chunks: Blob[] = [];
-  private filename = "open-snap-recording.webm";
+  private filename = 'open-snap-recording.webm';
   private stopPromise: Promise<RecordingResult> | null = null;
   private resolveStop: ((result: RecordingResult) => void) | null = null;
   private rejectStop: ((error: Error) => void) | null = null;
@@ -53,8 +53,8 @@ export class RecorderManager {
     filename?: string;
     videoBitsPerSecond?: number;
   }): Promise<{ started: true; mimeType: string }> {
-    if (this.recorder && this.recorder.state !== "inactive") {
-      throw new Error("A recording is already in progress.");
+    if (this.recorder && this.recorder.state !== 'inactive') {
+      throw new Error('A recording is already in progress.');
     }
 
     this.chunks = [];
@@ -65,13 +65,13 @@ export class RecorderManager {
     const constraints = {
       audio: {
         mandatory: {
-          chromeMediaSource: "tab",
+          chromeMediaSource: 'tab',
           chromeMediaSourceId: message.streamId,
         },
       },
       video: {
         mandatory: {
-          chromeMediaSource: "tab",
+          chromeMediaSource: 'tab',
           chromeMediaSourceId: message.streamId,
         },
       },
@@ -98,21 +98,21 @@ export class RecorderManager {
         void this.finalize();
       };
       this.recorder.onerror = (event) => {
-        const error = event.error || new Error("The recorder failed.");
+        const error = event.error || new Error('The recorder failed.');
         if (this.rejectStop) this.rejectStop(error);
         else this.host.notifyRecordingEnded({ error: error.message });
         this.cleanup();
       };
 
       const videoTrack = this.stream.getVideoTracks()[0];
-      videoTrack?.addEventListener?.("ended", () => {
-        if (this.recorder?.state === "recording") this.recorder.stop();
+      videoTrack?.addEventListener?.('ended', () => {
+        if (this.recorder?.state === 'recording') this.recorder.stop();
       });
 
       this.recorder.start(1000);
       return {
         started: true,
-        mimeType: this.recorder.mimeType || mimeType || "video/webm",
+        mimeType: this.recorder.mimeType || mimeType || 'video/webm',
       };
     } catch (error) {
       this.cleanup();
@@ -121,8 +121,8 @@ export class RecorderManager {
   }
 
   stop(): Promise<RecordingResult> {
-    if (!this.recorder || this.recorder.state === "inactive") {
-      throw new Error("No recording is in progress.");
+    if (!this.recorder || this.recorder.state === 'inactive') {
+      throw new Error('No recording is in progress.');
     }
     if (this.stopPromise) return this.stopPromise;
 
@@ -137,11 +137,11 @@ export class RecorderManager {
 
   private chooseMimeType(): string {
     const candidates = [
-      "video/webm;codecs=vp9,opus",
-      "video/webm;codecs=vp8,opus",
-      "video/webm",
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm',
     ];
-    return candidates.find((type) => this.host.isTypeSupported(type)) || "";
+    return candidates.find((type) => this.host.isTypeSupported(type)) || '';
   }
 
   private async finalize(): Promise<void> {
@@ -151,17 +151,17 @@ export class RecorderManager {
 
     try {
       if (!activeRecorder)
-        throw new Error("The recording is no longer available.");
-      const type = activeRecorder.mimeType || "video/webm";
+        throw new Error('The recording is no longer available.');
+      const type = activeRecorder.mimeType || 'video/webm';
       const blob = new Blob(chunks, { type });
       if (!blob.size)
-        throw new Error("The recording did not contain any media data.");
+        throw new Error('The recording did not contain any media data.');
       const result: RecordingResult = {
         objectUrl: this.host.createDownloadUrl(blob),
         filename,
         bytes: blob.size,
         mimeType: type,
-        message: "Recording saved to Downloads",
+        message: 'Recording saved to Downloads',
       };
 
       if (this.resolveStop) this.resolveStop(result);
@@ -182,7 +182,7 @@ export class RecorderManager {
     if (this.stream) {
       for (const track of this.stream.getTracks()) track.stop();
     }
-    if (typeof this.disconnectAudio === "function") this.disconnectAudio();
+    if (typeof this.disconnectAudio === 'function') this.disconnectAudio();
     this.recorder = null;
     this.stream = null;
     this.disconnectAudio = undefined;

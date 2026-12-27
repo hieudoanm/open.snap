@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { JobTracker } from '../../src/background/jobs';
-import type { CaptureJob, RecordingJob } from '../../src/shared/types';
+import { JobTracker } from '../jobs';
+import type { CaptureJob, RecordingJob } from '../../shared/types';
 
-const captureJob: CaptureJob = { kind: 'full-photo', tabId: 1, startedAt: 1, done: 0, total: 4 };
+const captureJob: CaptureJob = {
+  kind: 'full-photo',
+  tabId: 1,
+  startedAt: 1,
+  done: 0,
+  total: 4,
+};
 const recordingJob: RecordingJob = {
   id: 'rec-1',
   mode: 'visible',
@@ -10,7 +16,7 @@ const recordingJob: RecordingJob = {
   title: 't',
   startedAt: 1,
   scanSpeed: 650,
-  filename: 'f.webm'
+  filename: 'f.webm',
 };
 
 describe('JobTracker', () => {
@@ -43,11 +49,17 @@ describe('JobTracker', () => {
   it('rejects capture while recording and vice versa', () => {
     const jobs = new JobTracker();
     jobs.beginRecording(recordingJob);
-    expect(() => jobs.assertIdleForCapture()).toThrow('Stop the active recording');
-    expect(() => jobs.beginRecording(recordingJob)).toThrow('already in progress');
+    expect(() => jobs.assertIdleForCapture()).toThrow(
+      'Stop the active recording'
+    );
+    expect(() => jobs.beginRecording(recordingJob)).toThrow(
+      'already in progress'
+    );
     jobs.finishRecording();
     jobs.beginCapture(captureJob);
-    expect(() => jobs.beginRecording(recordingJob)).toThrow('screenshot capture to finish');
+    expect(() => jobs.beginRecording(recordingJob)).toThrow(
+      'screenshot capture to finish'
+    );
     jobs.finishCapture();
   });
 

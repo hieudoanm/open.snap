@@ -4,8 +4,8 @@ import {
   type RecorderHost,
   type RecorderLike,
   type RecorderStream,
-  type RecorderTrack
-} from '../../src/offscreen/recorder-manager';
+  type RecorderTrack,
+} from '../recorder-manager';
 
 interface FakeTrack extends RecorderTrack {
   stopped: boolean;
@@ -22,7 +22,7 @@ function makeTrack(): FakeTrack {
     addEventListener: vi.fn((type: string, listener: () => void) => {
       listeners.set(type, listener);
     }),
-    fireEnded: () => listeners.get('ended')?.()
+    fireEnded: () => listeners.get('ended')?.(),
   };
 }
 
@@ -36,12 +36,16 @@ function makeStream(audioCount = 1, videoCount = 1) {
   const stream: RecorderStream = {
     getTracks: () => tracks,
     getAudioTracks: () => audio,
-    getVideoTracks: () => video
+    getVideoTracks: () => video,
   };
   return { stream, tracks, audio, video };
 }
 
-function makeRecorder(): RecorderLike & { emitData: (size: number) => void; emitStop: () => void; emitError: (e?: Error) => void } {
+function makeRecorder(): RecorderLike & {
+  emitData: (size: number) => void;
+  emitStop: () => void;
+  emitError: (e?: Error) => void;
+} {
   const recorder: RecorderLike & {
     emitData: (size: number) => void;
     emitStop: () => void;
@@ -60,9 +64,10 @@ function makeRecorder(): RecorderLike & { emitData: (size: number) => void; emit
       recorder.state = 'inactive';
       queueMicrotask(() => recorder.onstop?.());
     }),
-    emitData: (size) => recorder.ondataavailable?.({ data: new Blob(['x'.repeat(size)]) }),
+    emitData: (size) =>
+      recorder.ondataavailable?.({ data: new Blob(['x'.repeat(size)]) }),
     emitStop: () => recorder.onstop?.(),
-    emitError: (e) => recorder.onerror?.({ error: e })
+    emitError: (e) => recorder.onerror?.({ error: e }),
   };
   return recorder;
 }
@@ -77,7 +82,7 @@ function makeHost(overrides: Partial<RecorderHost> = {}) {
     connectAudio: vi.fn(() => vi.fn()),
     createDownloadUrl: vi.fn(() => 'blob:video'),
     notifyRecordingEnded: vi.fn(),
-    ...overrides
+    ...overrides,
   };
   return { host, recorder, stream, tracks, audio, video };
 }
@@ -88,18 +93,30 @@ describe('RecorderManager.start', () => {
   it('captures tab media, picks a mime type and starts recording', async () => {
     const { host, recorder } = makeHost();
     const manager = new RecorderManager(host);
-    const result = await manager.start({ streamId: 'sid', filename: 'clip.webm', videoBitsPerSecond: 4_000_000 });
+    const result = await manager.start({
+      streamId: 'sid',
+      filename: 'clip.webm',
+      videoBitsPerSecond: 4_000_000,
+    });
 
     expect(result.started).toBe(true);
     expect(result.mimeType).toBe('video/webm;codecs=vp9,opus');
     expect(host.getUserMedia).toHaveBeenCalledWith({
-      audio: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: 'sid' } },
-      video: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: 'sid' } }
+      audio: {
+        mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: 'sid' },
+      },
+      video: {
+        mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: 'sid' },
+      },
     });
     expect(host.connectAudio).toHaveBeenCalled();
     expect(host.createRecorder).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ videoBitsPerSecond: 4_000_000, audioBitsPerSecond: 128_000, mimeType: 'video/webm;codecs=vp9,opus' })
+      expect.objectContaining({
+        videoBitsPerSecond: 4_000_000,
+        audioBitsPerSecond: 128_000,
+        mimeType: 'video/webm;codecs=vp9,opus',
+      })
     );
     expect(recorder.start).toHaveBeenCalledWith(1000);
   });
@@ -108,7 +125,9 @@ describe('RecorderManager.start', () => {
     const { host } = makeHost();
     const manager = new RecorderManager(host);
     await manager.start({ streamId: 's' });
-    await expect(manager.start({ streamId: 's' })).rejects.toThrow('already in progress');
+    await expect(manager.start({ streamId: 's' })).rejects.toThrow(
+      'already in progress'
+    );
   });
 
   it('allows restart after the recorder goes inactive', async () => {
@@ -124,16 +143,19 @@ describe('RecorderManager.start', () => {
     const manager = new RecorderManager(host);
     const result = await manager.start({ streamId: 's' });
     expect(result.mimeType).toBe('video/webm;codecs=vp9,opus'); // recorder.mimeType wins
-    const options = (host.createRecorder as ReturnType<typeof vi.fn>).mock.calls[0][1];
+    const options = (host.createRecorder as ReturnType<typeof vi.fn>).mock
+      .calls[0][1];
     expect(options.mimeType).toBeUndefined();
   });
 
   it('cleans up and rethrows when getUserMedia fails', async () => {
     const { host } = makeHost({
-      getUserMedia: vi.fn(async () => Promise.reject(new Error('gum denied')))
+      getUserMedia: vi.fn(async () => Promise.reject(new Error('gum denied'))),
     });
     const manager = new RecorderManager(host);
-    await expect(manager.start({ streamId: 's' })).rejects.toThrow('gum denied');
+    await expect(manager.start({ streamId: 's' })).rejects.toThrow(
+      'gum denied'
+    );
     expect(() => manager.stop()).toThrow('No recording is in progress.');
   });
 
@@ -141,7 +163,8 @@ describe('RecorderManager.start', () => {
     const { host } = makeHost();
     const manager = new RecorderManager(host);
     await manager.start({ streamId: 's' });
-    const options = (host.createRecorder as ReturnType<typeof vi.fn>).mock.calls[0][1];
+    const options = (host.createRecorder as ReturnType<typeof vi.fn>).mock
+      .calls[0][1];
     expect(options.videoBitsPerSecond).toBe(8_000_000);
   });
 });
@@ -196,7 +219,9 @@ describe('RecorderManager.stop / finalize', () => {
     recorder.emitStop();
     await vi.waitFor(() =>
       expect(host.notifyRecordingEnded).toHaveBeenCalledWith(
-        expect.objectContaining({ result: expect.objectContaining({ bytes: 10 }) })
+        expect.objectContaining({
+          result: expect.objectContaining({ bytes: 10 }),
+        })
       )
     );
   });
@@ -208,7 +233,9 @@ describe('RecorderManager error paths', () => {
     const manager = new RecorderManager(host);
     await manager.start({ streamId: 's' });
     recorder.emitError(new Error('encode failed'));
-    expect(host.notifyRecordingEnded).toHaveBeenCalledWith({ error: 'encode failed' });
+    expect(host.notifyRecordingEnded).toHaveBeenCalledWith({
+      error: 'encode failed',
+    });
     // recorder cleared: stop now throws
     expect(() => manager.stop()).toThrow('No recording is in progress.');
   });
@@ -245,12 +272,16 @@ describe('RecorderManager error paths', () => {
 
   it('disconnects audio and stops tracks after finalize', async () => {
     const disconnect = vi.fn();
-    const { host, tracks } = makeHost({ connectAudio: vi.fn(() => disconnect) });
+    const { host, tracks } = makeHost({
+      connectAudio: vi.fn(() => disconnect),
+    });
     const manager = new RecorderManager(host);
     await manager.start({ streamId: 's' });
     const stopPromise = manager.stop();
     await expect(stopPromise).rejects.toThrow('did not contain any media data');
     expect(disconnect).toHaveBeenCalled();
-    expect(tracks.every((t) => (t as { stopped?: boolean }).stopped)).toBe(true);
+    expect(tracks.every((t) => (t as { stopped?: boolean }).stopped)).toBe(
+      true
+    );
   });
 });

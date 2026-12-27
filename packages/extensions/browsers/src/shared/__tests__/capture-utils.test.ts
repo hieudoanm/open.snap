@@ -8,12 +8,14 @@ import {
   formatBytes,
   formatElapsed,
   sanitizeFilenamePart,
-  timestamp
-} from '../../src/shared/capture-utils';
+  timestamp,
+} from '../capture-utils';
 
 describe('sanitizeFilenamePart', () => {
   it('strips illegal characters and collapses whitespace', () => {
-    expect(sanitizeFilenamePart('my <page>: "test"/\\|?*')).toBe('my-page-test');
+    expect(sanitizeFilenamePart('my <page>: "test"/\\|?*')).toBe(
+      'my-page-test'
+    );
     expect(sanitizeFilenamePart('a   b\tc')).toBe('a-bc'); // tab is a control char, stripped first
   });
 
@@ -38,8 +40,15 @@ describe('timestamp', () => {
 
 describe('buildFilename', () => {
   it('builds an open-snap path with sanitized title', () => {
-    const name = buildFilename({ title: 'Hello World' }, 'visible-photo', 'png', new Date(2026, 0, 5));
-    expect(name).toMatch(/^open-snap\/visible-photo-Hello-World-\d{4}-\d{2}-\d{2}-.*\.png$/);
+    const name = buildFilename(
+      { title: 'Hello World' },
+      'visible-photo',
+      'png',
+      new Date(2026, 0, 5)
+    );
+    expect(name).toMatch(
+      /^open-snap\/visible-photo-Hello-World-\d{4}-\d{2}-\d{2}-.*\.png$/
+    );
   });
 
   it('falls back to page when title is missing', () => {

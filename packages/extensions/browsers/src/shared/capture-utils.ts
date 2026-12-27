@@ -14,7 +14,9 @@ export function sanitizeFilenamePart(value: unknown): string {
 export function timestamp(date = new Date()): string {
   const pad = (value: number): string => String(value).padStart(2, '0');
   return (
-    [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-') +
+    [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join(
+      '-'
+    ) +
     `-${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`
   );
 }
@@ -59,7 +61,10 @@ export function formatBytes(bytes: number | undefined): string {
   return `${(size / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function formatElapsed(startedAt: number | undefined, now = Date.now()): string {
+export function formatElapsed(
+  startedAt: number | undefined,
+  now = Date.now()
+): string {
   if (!startedAt) return '';
   const seconds = Math.max(0, Math.floor((now - startedAt) / 1000));
   const minutes = Math.floor(seconds / 60);

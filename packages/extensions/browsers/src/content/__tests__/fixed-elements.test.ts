@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FixedElementHider } from '../../src/content/fixed-elements';
+import { FixedElementHider } from '../fixed-elements';
 
 describe('FixedElementHider', () => {
   afterEach(() => {
@@ -23,13 +23,23 @@ describe('FixedElementHider', () => {
     const fixed = document.createElement('div');
     fixed.dataset.position = 'fixed';
     fixed.getBoundingClientRect = () =>
-      ({ width: 100, height: 50, top: 0, left: 0, right: 100, bottom: 50, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+      ({
+        width: 100,
+        height: 50,
+        top: 0,
+        left: 0,
+        right: 100,
+        bottom: 50,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }) as DOMRect;
     document.body.appendChild(fixed);
 
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({
       position: 'fixed',
       display: 'block',
-      visibility: 'visible'
+      visibility: 'visible',
     } as CSSStyleDeclaration);
 
     expect(hider.hide(1000, 1000)).toBe(1);
@@ -43,12 +53,22 @@ describe('FixedElementHider', () => {
     const fixed = document.createElement('div');
     fixed.dataset.position = 'fixed';
     fixed.getBoundingClientRect = () =>
-      ({ width: 10, height: 10, top: 0, left: 0, right: 10, bottom: 10, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+      ({
+        width: 10,
+        height: 10,
+        top: 0,
+        left: 0,
+        right: 10,
+        bottom: 10,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }) as DOMRect;
     document.body.appendChild(fixed);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({
       position: 'fixed',
       display: 'block',
-      visibility: 'visible'
+      visibility: 'visible',
     } as CSSStyleDeclaration);
 
     expect(hider.hide(100, 100)).toBe(1);
@@ -60,7 +80,17 @@ describe('FixedElementHider', () => {
     const mk = (position: string, w: number, h: number, display = 'block') => {
       const node = document.createElement('div');
       node.getBoundingClientRect = () =>
-        ({ width: w, height: h, top: 0, left: 0, right: w, bottom: h, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+        ({
+          width: w,
+          height: h,
+          top: 0,
+          left: 0,
+          right: w,
+          bottom: h,
+          x: 0,
+          y: 0,
+          toJSON: () => ({}),
+        }) as DOMRect;
       document.body.appendChild(node);
       return node;
     };
@@ -71,11 +101,17 @@ describe('FixedElementHider', () => {
     const hiddenVis = mk('sticky', 10, 10);
 
     const styles = new Map<Element, Partial<CSSStyleDeclaration>>([
-      [staticEl, { position: 'static', display: 'block', visibility: 'visible' }],
+      [
+        staticEl,
+        { position: 'static', display: 'block', visibility: 'visible' },
+      ],
       [noneEl, { position: 'fixed', display: 'none', visibility: 'visible' }],
       [zeroEl, { position: 'fixed', display: 'block', visibility: 'visible' }],
       [hugeEl, { position: 'fixed', display: 'block', visibility: 'visible' }],
-      [hiddenVis, { position: 'sticky', display: 'block', visibility: 'hidden' }]
+      [
+        hiddenVis,
+        { position: 'sticky', display: 'block', visibility: 'hidden' },
+      ],
     ]);
     vi.spyOn(window, 'getComputedStyle').mockImplementation(
       (node) => styles.get(node as Element) as CSSStyleDeclaration
@@ -92,12 +128,22 @@ describe('FixedElementHider', () => {
     sticky.style.visibility = 'collapse';
     sticky.style.setProperty('visibility', 'collapse', 'important');
     sticky.getBoundingClientRect = () =>
-      ({ width: 10, height: 10, top: 0, left: 0, right: 10, bottom: 10, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+      ({
+        width: 10,
+        height: 10,
+        top: 0,
+        left: 0,
+        right: 10,
+        bottom: 10,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }) as DOMRect;
     document.body.appendChild(sticky);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({
       position: 'sticky',
       display: 'block',
-      visibility: 'visible'
+      visibility: 'visible',
     } as CSSStyleDeclaration);
 
     expect(hider.hide(500, 500)).toBe(1);
@@ -112,12 +158,22 @@ describe('FixedElementHider', () => {
     const fixed = document.createElement('div');
     fixed.style.visibility = 'visible';
     fixed.getBoundingClientRect = () =>
-      ({ width: 10, height: 10, top: 0, left: 0, right: 10, bottom: 10, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+      ({
+        width: 10,
+        height: 10,
+        top: 0,
+        left: 0,
+        right: 10,
+        bottom: 10,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }) as DOMRect;
     document.body.appendChild(fixed);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({
       position: 'fixed',
       display: 'block',
-      visibility: 'visible'
+      visibility: 'visible',
     } as CSSStyleDeclaration);
 
     expect(hider.hide(500, 500)).toBe(1);
