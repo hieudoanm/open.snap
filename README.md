@@ -1,7 +1,8 @@
 # Open Snap
 
 Open Snap is a Chromium browser extension for capturing web pages as images and
-videos.
+videos. The repository also contains a native macOS snapshot CLI and Rune
+desktop app built on shared Rust capture primitives.
 
 ## Screenshots
 
@@ -29,6 +30,42 @@ videos.
 - `packages/landing` — `@open-snap/landing`, the marketing and downloads site
   (Next.js static export) deployed to GitHub Pages at
   <https://hieudoanm.github.io/open.snap/>.
+- `crates/snap-core` — shared Rust capture modes, artifact metadata, and the
+  macOS capture backend.
+- `crates/snap-cli` — agent-friendly `snap` command-line client with JSON
+  envelopes for snapshots and bounded video recordings.
+- `packages/apps/desktop/rune` — standalone native Rust/Rune desktop app
+  (`snap-desktop`) for interactive snapshots.
+
+## Native CLI and desktop app
+
+The Rust CLI captures macOS displays, precise rectangles, windows, or
+interactively selected regions. `--json` emits a stable envelope intended for
+scripts and AI agents; `--sidecar` also writes `<artifact>.json` metadata next
+to the image or video.
+
+```bash
+cargo build -p snap-cli
+
+./target/debug/snap snapshot --json --display 1 --sidecar
+./target/debug/snap snapshot --json --region 0,0,800,600 --output /tmp/region.png
+./target/debug/snap snapshot --json --selection
+./target/debug/snap record --duration 5 --output /tmp/recording.mov --json
+```
+
+Run the native desktop GUI with:
+
+```bash
+cd packages/apps/desktop/rune
+cargo run
+```
+
+macOS requires Screen Recording permission for the terminal or application that
+launches `snap`/`snap-desktop`. Permission is granted in System Settings →
+Privacy & Security → Screen Recording. The first implementation uses the system
+`/usr/sbin/screencapture` backend; the core trait is structured so a future
+ScreenCaptureKit backend can add lower-level frame and video capture without
+changing callers.
 
 ## Browser support
 
@@ -126,6 +163,11 @@ pnpm typecheck                                    # typecheck all packages
 pnpm test                                         # run all tests
 pnpm --filter @open-snap/browser test:coverage    # extension tests with coverage (>=80%)
 pnpm --filter @open-snap/browser icons            # regenerate PNG toolbar icons
+
+cargo test --workspace                             # Rust core/CLI tests
+cargo run -p snap-cli -- doctor --json             # inspect native capture support
+cargo run -p snap-cli -- snapshot --help           # native snapshot CLI
+cd packages/apps/desktop/rune && cargo test        # desktop app tests
 ```
 
 The extension build writes the loadable bundle to

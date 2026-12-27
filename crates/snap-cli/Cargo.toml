@@ -1,0 +1,18 @@
+[package]
+name = "snap-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Open Snap command-line capture client"
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+snap-core = { path = "../snap-core" }
+
+[[bin]]
+name = "snap"
+path = "src/main.rs"
