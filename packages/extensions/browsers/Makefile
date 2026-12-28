@@ -1,0 +1,40 @@
+TYPESCRIPT_DIR = typescript
+
+.PHONY: build package zip crx lint lint-check typecheck test test-coverage format format-check icons clean
+
+build:
+	$(MAKE) -C $(TYPESCRIPT_DIR) build
+
+package:
+	$(MAKE) -C $(TYPESCRIPT_DIR) package
+
+zip crx:
+	$(MAKE) -C $(TYPESCRIPT_DIR) $@
+
+lint:
+	$(MAKE) -C $(TYPESCRIPT_DIR) lint
+
+lint-check:
+	$(MAKE) -C $(TYPESCRIPT_DIR) lint-check
+
+typecheck:
+	$(MAKE) -C $(TYPESCRIPT_DIR) typecheck
+
+test:
+	$(MAKE) -C $(TYPESCRIPT_DIR) test
+
+test-coverage:
+	$(MAKE) -C $(TYPESCRIPT_DIR) test-coverage
+
+format:
+	$(MAKE) -C $(TYPESCRIPT_DIR) format
+
+format-check:
+	$(MAKE) -C $(TYPESCRIPT_DIR) format-check
+
+icons:
+	$(MAKE) -C $(TYPESCRIPT_DIR) icons
+
+clean:
+	$(MAKE) -C $(TYPESCRIPT_DIR) clean
+	rm -rf download

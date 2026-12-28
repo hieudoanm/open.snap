@@ -77,7 +77,7 @@ describe('FixedElementHider', () => {
 
   it('skips non-fixed, hidden, zero-size and huge elements', () => {
     const hider = setup();
-    const mk = (position: string, w: number, h: number, display = 'block') => {
+    const mk = (w: number, h: number) => {
       const node = document.createElement('div');
       node.getBoundingClientRect = () =>
         ({
@@ -94,11 +94,11 @@ describe('FixedElementHider', () => {
       document.body.appendChild(node);
       return node;
     };
-    const staticEl = mk('static', 10, 10);
-    const noneEl = mk('fixed', 10, 10, 'none');
-    const zeroEl = mk('fixed', 0, 10);
-    const hugeEl = mk('fixed', 1000, 1000); // ratio 1 > 0.85 of 100x100? use big viewport
-    const hiddenVis = mk('sticky', 10, 10);
+    const staticEl = mk(10, 10);
+    const noneEl = mk(10, 10);
+    const zeroEl = mk(0, 10);
+    const hugeEl = mk(1000, 1000); // ratio 1 > 0.85 of 100x100? use big viewport
+    const hiddenVis = mk(10, 10);
 
     const styles = new Map<Element, Partial<CSSStyleDeclaration>>([
       [

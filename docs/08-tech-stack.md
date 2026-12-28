@@ -3,17 +3,17 @@
 ## Extension (`@open-snap/browser`)
 
 - TypeScript (strict), ES modules.
-- webpack 5 + `ts-loader` + `copy-webpack-plugin`; entries under
-  `src/entries/` (background, content, offscreen, popup).
+- Vite library-mode IIFE builds; entry points are `src/background/index.ts`,
+  `src/content/index.ts`, and `src/offscreen/index.ts`.
 - Chrome extension APIs only at runtime — zero runtime npm dependencies.
 - Vitest 5 + jsdom + v8 coverage (≥80% thresholds).
 
 ## Landing (`@open-snap/landing`)
 
-- Next.js 16 (App Router) static export, React 19, Tailwind CSS v4,
-  daisyUI 5, `react-icons` (Phosphor).
-- `@tailwindcss/turbopack`, ESLint `eslint-config-next`, Prettier +
-  tailwind plugin.
+- Next.js 16 (App Router) static export, React 19, Tailwind CSS v4, daisyUI 5,
+  `react-icons` (Phosphor).
+- `@tailwindcss/turbopack`, ESLint `eslint-config-next`, Prettier + tailwind
+  plugin.
 - Vitest + Testing Library + v8 coverage (≥80%).
 - Playwright for `e2e/screenshots.mjs`.
 
@@ -29,7 +29,7 @@
 
 ## Why these choices
 
-- Dependency-free extension runtime keeps the MV3 audit surface minimal
-  and the unpacked load instant.
-- Static-export landing matches the GitHub Pages deployment model used
-  across the portfolio.
+- Dependency-free extension runtime keeps the MV3 audit surface minimal and the
+  unpacked load instant.
+- Static-export landing matches the GitHub Pages deployment model used across
+  the portfolio.

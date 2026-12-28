@@ -43,7 +43,7 @@ cd open.snap
 pnpm install && pnpm build
 
 # Load unpacked from:
-#   packages/extensions/browsers/dist/open-snap`;
+#   packages/extensions/browsers/typescript/dist/v3`;
 
 const Downloads: FC = () => (
   <DownloadsTemplate

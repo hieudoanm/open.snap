@@ -3,6 +3,7 @@ import type { BrowserTabLike } from './types';
 export function sanitizeFilenamePart(value: unknown): string {
   return (
     String(value || 'page')
+      // eslint-disable-next-line no-control-regex
       .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '')
       .replace(/\s+/g, '-')
       .replace(/-+/g, '-')

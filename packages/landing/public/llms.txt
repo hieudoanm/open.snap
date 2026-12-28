@@ -15,5 +15,5 @@
 
 ## Install
 
-Build from source (`pnpm install && pnpm build`) and load `dist/open-snap`
+Build from source (`pnpm install && pnpm build`) and load `packages/extensions/browsers/typescript/dist/v3`
 unpacked at `chrome://extensions`. See /downloads.

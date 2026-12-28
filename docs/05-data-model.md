@@ -1,12 +1,12 @@
 # 05 — Data Model
 
-All types live in `packages/extensions/browsers/src/shared/types.ts`.
+All types live in `packages/extensions/browsers/typescript/src/shared/types.ts`.
 
 ## Domain types
 
 ```ts
-type ImageFormat = "png" | "jpeg";
-type VideoMode = "visible" | "full";
+type ImageFormat = 'png' | 'jpeg';
+type VideoMode = 'visible' | 'full';
 
 interface ImageOptions {
   format?: ImageFormat;
@@ -32,7 +32,7 @@ interface PageMetrics {
 
 interface CaptureJob {
   // active full-photo job
-  kind: "full-photo";
+  kind: 'full-photo';
   tabId: number;
   startedAt: number;
   done: number;
@@ -52,18 +52,18 @@ interface RecordingJob {
 }
 ```
 
-Result types: `DownloadedFile`, `StitchResult` (adds `downscaled`,
-`frames`), `RecordingResult`, `BrowserTabLike`, `ExtensionResponse`
+Result types: `DownloadedFile`, `StitchResult` (adds `downscaled`, `frames`),
+`RecordingResult`, `BrowserTabLike`, `ExtensionResponse`
 (`{ ok, error?, ... }`).
 
 ## Message protocol
 
-All extension messages are `Record<string, unknown>` with a `type` or
-`target` discriminator; responses use `ExtensionResponse`.
+All extension messages are `Record<string, unknown>` with a `type` or `target`
+discriminator; responses use `ExtensionResponse`.
 
-**Popup/background → offscreen** (`sendOffscreen`):
-`blob-url-from-data-url`, `prepare-stitch`, `add-stitch-frame`,
-`finish-stitch`, `cancel-stitch`, `start-recording`, `stop-recording`.
+**Popup/background → offscreen** (`sendOffscreen`): `blob-url-from-data-url`,
+`prepare-stitch`, `add-stitch-frame`, `finish-stitch`, `cancel-stitch`,
+`start-recording`, `stop-recording`.
 
 **Background → content** (`sendContent`, auto-tagged `target: 'content'`):
 `capture-prepare`, `capture-warm`, `capture-scroll` `{x,y,hideFixed}`,
@@ -76,8 +76,8 @@ non-matching targets return `false` (no async response).
 ## Persisted state
 
 `chrome.storage` holds the active `RecordingJob | null` (via
-`persistRecordingJob`) so badge and popup state survive service-worker
-restarts. No other persistence — captures are ephemeral downloads.
+`persistRecordingJob`) so badge and popup state survive service-worker restarts.
+No other persistence — captures are ephemeral downloads.
 
 ## Invariants
 

@@ -202,7 +202,9 @@ export class CaptureOrchestrator {
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      throw new Error(`The browser refused to capture this tab: ${message}`);
+      throw new Error(`The browser refused to capture this tab: ${message}`, {
+        cause: error,
+      });
     }
     this.rateLimiter.mark();
     return dataUrl;

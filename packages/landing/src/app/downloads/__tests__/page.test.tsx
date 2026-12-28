@@ -32,6 +32,6 @@ describe('downloads page', () => {
     expect(html).toContain('Load it unpacked');
     expect(html).toContain('Or build from source');
     expect(html).toContain('chrome://extensions');
-    expect(html).toContain('packages/extensions/browsers/dist/open-snap');
+    expect(html).toContain('packages/extensions/browsers/typescript/dist/v3');
   });
 });

@@ -1,14 +1,11 @@
-import { RecorderManager } from '../offscreen/recorder-manager';
-import type {
-  RecorderLike,
-  RecorderStream,
-} from '../offscreen/recorder-manager';
-import { Stitcher } from '../offscreen/stitcher';
+import { RecorderManager } from './recorder-manager';
+import type { RecorderLike, RecorderStream } from './recorder-manager';
+import { Stitcher } from './stitcher';
 import type {
   StitchCanvasLike,
   StitchContextLike,
   StitchImageLike,
-} from '../offscreen/stitcher';
+} from './stitcher';
 import { installRuntimeMessageHandler } from '../shared/messaging';
 import type { RecordingResult } from '../shared/types';
 

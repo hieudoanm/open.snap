@@ -126,7 +126,6 @@ describe('VideoOrchestrator.startVideo', () => {
   it('stringifies non-Error stream failures', async () => {
     const deps = makeDeps({
       getMediaStreamId: vi.fn(async () => {
-        // eslint-disable-next-line @typescript-eslint/only-throw-error
         throw 'denied';
       }) as never,
     });

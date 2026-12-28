@@ -1,5 +1,7 @@
 packages:
-  - "packages/extensions/*"
-  - "packages/landing"
+  - 'packages/**'
+
+allowBuilds:
+  esbuild: true
 
 minimumReleaseAge: 0

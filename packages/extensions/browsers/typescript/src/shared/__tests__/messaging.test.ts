@@ -172,7 +172,6 @@ describe('installRuntimeMessageHandler', () => {
   it('stringifies non-Error rejections', async () => {
     const listeners = captureListener();
     installRuntimeMessageHandler('mine', async () => {
-      // eslint-disable-next-line @typescript-eslint/only-throw-error
       throw 'string failure';
     });
     const sendResponse = vi.fn();

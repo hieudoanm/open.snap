@@ -2,14 +2,16 @@
 
 ## Done
 
-- [x] MV3 manifest + popup UI (four actions, options, recording card)
+- [x] MV3 manifest + floating in-page widget (four actions, options, recording
+      state)
 - [x] Background orchestration: `JobTracker`, `CaptureRateLimiter`,
       `CaptureOrchestrator`, `VideoOrchestrator`
 - [x] Content scripts: `PageCaptureController`, `FixedElementHider`
 - [x] Offscreen: `Stitcher` (canvas compositor), `RecorderManager`
       (MediaRecorder lifecycle)
 - [x] Shared: types, promise messaging, capture utils
-- [x] Webpack build → `dist/` + `download/` zip; icon generation script
+- [x] Vite build → `typescript/dist/v3/` + `download/` zip; icon generation
+      script
 - [x] Unit tests: 115 tests, ~97% line coverage (≥80% enforced)
 - [x] `packages/landing` marketing site + `/downloads`, static export
 - [x] Branding pipeline (`assets/`), CI workflow, community files,
@@ -17,8 +19,8 @@
 
 ## In progress
 
-- [ ] `src/entries/*` glue wiring `chrome.*` APIs into the orchestrators
-      (files exist; integration coverage is manual)
+- [ ] Browser-level integration coverage for the entry-point glue wiring
+      `chrome.*` APIs into the orchestrators (currently manual)
 - [ ] Chrome Web Store publishing decision (currently unpacked/zip only)
 
 ## Next

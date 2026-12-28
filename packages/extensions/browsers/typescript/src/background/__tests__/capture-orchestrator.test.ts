@@ -25,7 +25,7 @@ function metrics(overrides: Partial<PageMetrics> = {}): PageMetrics {
   };
 }
 
-interface MockDeps extends CaptureDependencies {}
+type MockDeps = CaptureDependencies;
 
 function makeDeps(overrides: Partial<CaptureDependencies> = {}): MockDeps {
   return {
@@ -113,7 +113,6 @@ describe('CaptureOrchestrator.captureVisiblePhoto', () => {
   it('rejects non-Error capture failures with String()', async () => {
     const deps = makeDeps({
       captureVisibleTab: vi.fn(async () => {
-        // eslint-disable-next-line @typescript-eslint/only-throw-error
         throw 'nope';
       }) as never,
     });

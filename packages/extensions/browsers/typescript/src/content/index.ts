@@ -1,6 +1,6 @@
-import { FixedElementHider } from '../content/fixed-elements';
-import { mountSnapWidget, OPEN_SNAP_WIDGET_ID } from '../content/widget';
-import { PageCaptureController } from '../content/page-controller';
+import { FixedElementHider } from './fixed-elements';
+import { mountSnapWidget, OPEN_SNAP_WIDGET_ID } from './widget';
+import { PageCaptureController } from './page-controller';
 import { installRuntimeMessageHandler } from '../shared/messaging';
 import type { PageMetrics } from '../shared/types';
 

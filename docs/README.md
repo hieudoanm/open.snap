@@ -1,8 +1,8 @@
 # Open Snap — Documentation
 
 Normative product and engineering specification for Open Snap, a Chromium
-Manifest V3 extension for screenshots and tab videos, plus its static
-marketing site.
+Manifest V3 extension for screenshots and tab videos, plus its static marketing
+site.
 
 | Document                                              | Contents                                   |
 | ----------------------------------------------------- | ------------------------------------------ |
@@ -22,8 +22,8 @@ marketing site.
 
 ## Status
 
-The repository is scaffolded: `packages/extensions/browsers` implements the
-full MV3 extension in TypeScript (background orchestration, content-script
-page control, offscreen stitching/recording, popup UI) with a webpack build
-and vitest suite; `packages/landing` ships the marketing/downloads site.
-See `10-implementation-plan.md` for what is planned next.
+The repository is scaffolded: `packages/extensions/browsers` implements the full
+MV3 extension in TypeScript (background orchestration, content-script page
+control, offscreen stitching/recording, floating widget) with a Vite build and
+vitest suite; `packages/landing` ships the marketing/downloads site. See
+`10-implementation-plan.md` for what is planned next.

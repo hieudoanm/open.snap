@@ -1,6 +1,6 @@
-import { CaptureOrchestrator } from '../background/capture-orchestrator';
-import { JobTracker } from '../background/jobs';
-import { VideoOrchestrator } from '../background/video-orchestrator';
+import { CaptureOrchestrator } from './capture-orchestrator';
+import { JobTracker } from './jobs';
+import { VideoOrchestrator } from './video-orchestrator';
 import {
   installRuntimeMessageHandler,
   sendRuntimeMessage,

@@ -6,9 +6,14 @@ export default defineConfig({
     include: ['src/**/__tests__/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      all: true,
       include: ['src/**/*.ts'],
-      exclude: ['src/entries/**', 'src/**/*.d.ts'],
+      exclude: [
+        'src/**/__tests__/**',
+        'src/background/index.ts',
+        'src/content/index.ts',
+        'src/offscreen/index.ts',
+        'src/**/*.d.ts',
+      ],
       reporter: ['text', 'html', 'json-summary'],
       thresholds: {
         branches: 80,

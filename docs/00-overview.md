@@ -24,16 +24,16 @@ clicking the toolbar action):
 
 ## Repository layout
 
-| Path                           | Purpose                                             |
-| ------------------------------ | --------------------------------------------------- |
-| `packages/extensions/browsers` | `@open-snap/browser` — the extension (TS + webpack) |
-| `packages/landing`             | `@open-snap/landing` — marketing site (Next.js)     |
-| `assets/`                      | Canonical branding SVGs and sync scripts            |
-| `docs/`                        | This specification series                           |
-| `.github/`                     | Community files, templates, CI/Pages workflows      |
+| Path                           | Purpose                                                  |
+| ------------------------------ | -------------------------------------------------------- |
+| `packages/extensions/browsers` | `@open-snap/browser` — the extension (Vite + TypeScript) |
+| `packages/landing`             | `@open-snap/landing` — marketing site (Next.js)          |
+| `assets/`                      | Canonical branding SVGs and sync scripts                 |
+| `docs/`                        | This specification series                                |
+| `.github/`                     | Community files, templates, CI/Pages workflows           |
 
 ## Current status
 
 Both packages build and test green. The extension is loadable unpacked from
-`dist/`; the landing deploys to GitHub Pages. See `10-implementation-plan.md`
-for the roadmap.
+`packages/extensions/browsers/typescript/dist/v3/`; the landing deploys to
+GitHub Pages. See `10-implementation-plan.md` for the roadmap.

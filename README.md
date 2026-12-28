@@ -26,7 +26,7 @@ desktop app built on shared Rust capture primitives.
 ## Repository layout
 
 - `packages/extensions/browsers` — `@open-snap/browser`, the Chromium MV3
-  extension (TypeScript, webpack, Vitest).
+  extension workspace (`typescript/`: Vite + TypeScript + Vitest).
 - `packages/landing` — `@open-snap/landing`, the marketing and downloads site
   (Next.js static export) deployed to GitHub Pages at
   <https://hieudoanm.github.io/open.snap/>.
@@ -88,7 +88,8 @@ Then:
 1. Open `chrome://extensions` in a Chromium browser.
 2. Enable **Developer mode**.
 3. Choose **Load unpacked**.
-4. Select `packages/extensions/browsers/dist/open-snap` from this repository.
+4. Select `packages/extensions/browsers/typescript/dist/v3` from this
+   repository.
 5. Pin Open Snap and click its toolbar icon.
 
 ## Usage
@@ -105,18 +106,18 @@ manually.
 
 ## How it works
 
-- The service worker (`src/entries/background.ts`) orchestrates capture jobs,
-  downloads, tab access, and state.
-- The content script (`src/entries/content.ts`) measures pages, scrolls them,
-  warms lazy content, hides repeated fixed/sticky elements after the first image
-  tile, and restores the page.
-- The offscreen document (`src/entries/offscreen.ts`) stitches image tiles on a
-  canvas and runs `MediaRecorder`. Offscreen documents only have access to
-  `chrome.runtime`, so they mint blob URLs and the service worker performs
-  downloads through `chrome.downloads`.
+- The service worker (`typescript/src/background/index.ts`) orchestrates capture
+  jobs, downloads, tab access, and state.
+- The content script (`typescript/src/content/index.ts`) measures pages, scrolls
+  them, warms lazy content, hides repeated fixed/sticky elements after the first
+  image tile, and restores the page.
+- The offscreen document (`typescript/src/offscreen/index.ts`) stitches image
+  tiles on a canvas and runs `MediaRecorder`. Offscreen documents only have
+  access to `chrome.runtime`, so they mint blob URLs and the service worker
+  performs downloads through `chrome.downloads`.
 - Clicking the toolbar action injects the content script, which mounts a
-  floating in-page widget (`src/content/widget.ts`) providing the capture
-  controls and live state — the extension has no popup.
+  floating in-page widget (`typescript/src/content/widget.ts`) providing the
+  capture controls and live state — the extension has no popup.
 
 Full-page pictures are necessarily viewport composites because
 `chrome.tabs.captureVisibleTab` can only photograph visible pixels. Likewise, an
@@ -158,7 +159,7 @@ capture data anywhere.
 
 ```bash
 pnpm install                                      # install workspace dependencies
-pnpm build                                        # build all packages (extension zip + landing site)
+pnpm build                                        # build all packages (extension dist + landing site)
 pnpm typecheck                                    # typecheck all packages
 pnpm test                                         # run all tests
 pnpm --filter @open-snap/browser test:coverage    # extension tests with coverage (>=80%)
@@ -171,5 +172,6 @@ cd packages/apps/desktop/rune && cargo test        # desktop app tests
 ```
 
 The extension build writes the loadable bundle to
-`packages/extensions/browsers/dist/open-snap` and packages
-`packages/extensions/browsers/download/open-snap-chromium.zip`.
+`packages/extensions/browsers/typescript/dist/v3`. Run
+`cd packages/extensions/browsers && make package` to write
+`download/open-snap-chromium.zip`.

@@ -1,6 +1,6 @@
 # 06 — API Specification
 
-Module surfaces under `packages/extensions/browsers/src/`.
+Module surfaces under `packages/extensions/browsers/typescript/src/`.
 
 ## `shared/capture-utils.ts`
 
@@ -18,8 +18,9 @@ Module surfaces under `packages/extensions/browsers/src/`.
 
 ## `shared/messaging.ts`
 
-- `sendRuntimeMessage(message, runtime?, chromeLike?)` → `Promise<ExtensionResponse>`;
-  rejects on `chrome.runtime.lastError` or `!response.ok`.
+- `sendRuntimeMessage(message, runtime?, chromeLike?)` →
+  `Promise<ExtensionResponse>`; rejects on `chrome.runtime.lastError` or
+  `!response.ok`.
 - `sendTabMessage(tabId, message, tabs?, chromeLike?)` → same, injects
   `target: 'content'`.
 - `installRuntimeMessageHandler(target, handler)` → registers a
@@ -31,33 +32,34 @@ Module surfaces under `packages/extensions/browsers/src/`.
 
 `assertIdleForCapture()`, `beginCapture(job)`, `updateCapture(done)`,
 `finishCapture()`, `beginRecording(job)`, `finishRecording()`,
-`restoreRecording(job)`, `matchesRecording(id)`, getters `capture` /
-`recording` (defensive copies).
+`restoreRecording(job)`, `matchesRecording(id)`, getters `capture` / `recording`
+(defensive copies).
 
 ## `background/rate-limiter.ts` — `CaptureRateLimiter`
 
-`wait()` sleeps the remainder of `intervalMs` (default 520) since
-`mark()`; injectable `now`/`sleep` for tests.
+`wait()` sleeps the remainder of `intervalMs` (default 520) since `mark()`;
+injectable `now`/`sleep` for tests.
 
 ## `background/capture-orchestrator.ts` — `CaptureOrchestrator`
 
-Constructor: `(deps: CaptureDependencies, jobs: JobTracker,
-rateLimiter?)`. `MAX_FULL_PAGE_TILES = 400`.
+Constructor: `(deps: CaptureDependencies, jobs: JobTracker, rateLimiter?)`.
+`MAX_FULL_PAGE_TILES = 400`.
 
 - `captureVisiblePhoto(options)` → `Promise<DownloadedFile>`
 - `captureFullPhoto(options)` → `Promise<StitchResult & { message }>`
 
-`CaptureDependencies` (all injected): `getActiveTab`,
-`assertTabStillActive`, `captureVisibleTab`, `downloadObjectUrl`,
-`ensureOffscreen`, `sendOffscreen`, `injectContent`, `sendContent`.
+`CaptureDependencies` (all injected): `getActiveTab`, `assertTabStillActive`,
+`captureVisibleTab`, `downloadObjectUrl`, `ensureOffscreen`, `sendOffscreen`,
+`injectContent`, `sendContent`.
 
 ## `background/video-orchestrator.ts` — `VideoOrchestrator`
 
-Constructor: `(deps: VideoDependencies, jobs: JobTracker,
-maxScanDurationMs = 5 min)`.
+Constructor:
+`(deps: VideoDependencies, jobs: JobTracker, maxScanDurationMs = 5 min)`.
 
 - `startVideo(mode, options)` → `{ job, message }`
-- `stopVideoRecording(expectedId?, cause?)` → `RecordingResult & { message, alreadyStopped? }`
+- `stopVideoRecording(expectedId?, cause?)` →
+  `RecordingResult & { message, alreadyStopped? }`
 - `finishExternallyEndedRecording({ error?, result? })` → `RecordingResult`
 
 `VideoDependencies` adds `getMediaStreamId`, `persistRecordingJob`,
@@ -65,10 +67,10 @@ maxScanDurationMs = 5 min)`.
 
 ## `content/page-controller.ts` — `PageCaptureController`
 
-Host-injected (`PageControllerHost`) scroll/metrics/settle primitives.
-Methods: `prepareCapture`, `warmCapture`, `scrollForCapture`,
-`restoreCapture`, `prepareVideoScan`, `scrollVideoScan`,
-`restoreVideoScan` — each returns `{ metrics, … }`.
+Host-injected (`PageControllerHost`) scroll/metrics/settle primitives. Methods:
+`prepareCapture`, `warmCapture`, `scrollForCapture`, `restoreCapture`,
+`prepareVideoScan`, `scrollVideoScan`, `restoreVideoScan` — each returns
+`{ metrics, … }`.
 
 ## `content/fixed-elements.ts` — `FixedElementHider`
 
@@ -80,13 +82,12 @@ priority.
 ## `offscreen/stitcher.ts` — `Stitcher`
 
 `prepare({width,height,viewportWidth,viewportHeight,format?,quality?})`,
-`addFrame({dataUrl,x?,y?})` → `{frames, canvasWidth, canvasHeight}`,
-`finish()` → stitch result object, `cancel()`. Limits:
-`MAX_CANVAS_DIMENSION = 16000`, `MAX_CANVAS_AREA = 120_000_000`.
+`addFrame({dataUrl,x?,y?})` → `{frames, canvasWidth, canvasHeight}`, `finish()`
+→ stitch result object, `cancel()`. Limits: `MAX_CANVAS_DIMENSION = 16000`,
+`MAX_CANVAS_AREA = 120_000_000`.
 
 ## `offscreen/recorder-manager.ts` — `RecorderManager`
 
 `start({streamId, filename?, videoBitsPerSecond?})` → `{started, mimeType}`;
-`stop()` → `Promise<RecordingResult>`. Mime candidates:
-`vp9,opus` → `vp8,opus` → `video/webm`; default bitrate 8 Mbps, audio
-128 kbps, 1 s timeslice.
+`stop()` → `Promise<RecordingResult>`. Mime candidates: `vp9,opus` → `vp8,opus`
+→ `video/webm`; default bitrate 8 Mbps, audio 128 kbps, 1 s timeslice.

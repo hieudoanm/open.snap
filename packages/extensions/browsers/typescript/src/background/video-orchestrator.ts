@@ -31,9 +31,6 @@ export interface VideoDependencies {
   sleep(milliseconds: number): Promise<void>;
 }
 
-const defaultSleep = (milliseconds: number): Promise<void> =>
-  new Promise((resolve) => setTimeout(resolve, milliseconds));
-
 export class VideoOrchestrator {
   private startingVideo = false;
 
@@ -64,7 +61,9 @@ export class VideoOrchestrator {
         streamId = await this.dependencies.getMediaStreamId(tab.id);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        throw new Error(`This tab cannot be recorded: ${message}`);
+        throw new Error(`This tab cannot be recorded: ${message}`, {
+          cause: error,
+        });
       }
 
       const filename = buildFilename(
