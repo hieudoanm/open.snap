@@ -34,7 +34,7 @@ desktop app built on shared Rust capture primitives.
   macOS capture backend.
 - `crates/snap-cli` — agent-friendly `snap` command-line client with JSON
   envelopes for snapshots and bounded video recordings.
-- `packages/apps/desktop/rune` — standalone native Rust/Rune desktop app
+- `packages/apps/cross/rune` — standalone native Rust/Rune desktop app
   (`snap-desktop`) for interactive snapshots.
 
 ## Native CLI and desktop app
@@ -56,7 +56,7 @@ cargo build -p snap-cli
 Run the native desktop GUI with:
 
 ```bash
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo run
 ```
 
@@ -168,7 +168,7 @@ pnpm --filter @open-snap/browser icons            # regenerate PNG toolbar icons
 cargo test --workspace                             # Rust core/CLI tests
 cargo run -p snap-cli -- doctor --json             # inspect native capture support
 cargo run -p snap-cli -- snapshot --help           # native snapshot CLI
-cd packages/apps/desktop/rune && cargo test        # desktop app tests
+cd packages/apps/cross/rune && cargo test        # desktop app tests
 ```
 
 The extension build writes the loadable bundle to

@@ -18,7 +18,7 @@ open.snap/
 │   │   └── download/                 # generated zip/crx artifacts
 │   └── landing/                      # @open-snap/landing — Next.js static site
 ├── crates/                           # native Rust capture core + CLI
-├── packages/apps/desktop/rune/       # native Rune desktop snapshot app
+├── packages/apps/cross/rune/       # native Rune desktop snapshot app
 ├── assets/                           # branding masters + sync scripts
 ├── docs/                             # this spec
 └── .github/workflows/                # extension, landing, release, and Pages CI

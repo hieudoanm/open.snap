@@ -1,6 +1,6 @@
 [workspace]
 members = ["crates/snap-cli", "crates/snap-core"]
-exclude = ["packages/apps/desktop/rune"]
+exclude = ["packages/apps/cross/rune"]
 resolver = "3"
 
 [workspace.package]

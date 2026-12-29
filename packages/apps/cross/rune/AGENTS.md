@@ -1,4 +1,4 @@
-# AGENTS.md — packages/apps/desktop/rune
+# AGENTS.md — packages/apps/cross/rune
 
 Native Rust/Rune desktop snapshot app. Package `snap-rune`; binary
 `snap-desktop`.

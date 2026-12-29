@@ -18,7 +18,7 @@ pnpm workspace, Node >= 20; Rust workspace, rust-version 1.89.
 - `crates/snap-cli/` — thin agent-friendly `snap` command-line shell over
   `snap-core`; snapshot and bounded video commands emit stable JSON with
   `--json`.
-- `packages/apps/desktop/rune/` — standalone native Rust/Rune desktop app
+- `packages/apps/cross/rune/` — standalone native Rust/Rune desktop app
   (`snap-desktop`), outside the root Cargo workspace.
 - `assets/` — branding SVG sources and asset sync scripts.
 
@@ -37,7 +37,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo run -p snap-cli -- doctor --json
 
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo fmt -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test
