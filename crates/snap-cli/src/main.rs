@@ -1,3 +1,5 @@
+mod figlet;
+
 #![forbid(unsafe_code)]
 
 use std::path::{Path, PathBuf};
@@ -176,6 +178,7 @@ struct Doctor {
 }
 
 fn main() -> ExitCode {
+    eprintln!("{}", figlet::self_banner());
     let cli = match Cli::try_parse() {
         Ok(cli) => cli,
         Err(error) => {
