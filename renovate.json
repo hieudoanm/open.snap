@@ -1,14 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:best-practices",
+    "group:allNonMajor",
+    "schedule:weekly",
+    ":automergePatch"
   ],
   "packageRules": [
     {
       "groupName": "rune",
-      "matchPackageNames": [
-        "https://github.com/anomalyco/rune"
-      ]
+      "matchPackageNames": ["https://github.com/anomalyco/rune"]
     }
   ]
 }
