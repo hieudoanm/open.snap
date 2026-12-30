@@ -23,20 +23,6 @@ desktop app built on shared Rust capture primitives.
   speed, automatic downloads, and recording state recovery after service-worker
   restarts.
 
-## Repository layout
-
-- `packages/extensions/browsers` — `@open-snap/browser`, the Chromium MV3
-  extension workspace (`typescript/`: Vite + TypeScript + Vitest).
-- `packages/landing` — `@open-snap/landing`, the marketing and downloads site
-  (Next.js static export) deployed to GitHub Pages at
-  <https://hieudoanm.github.io/open.snap/>.
-- `crates/snap-core` — shared Rust capture modes, artifact metadata, and the
-  macOS capture backend.
-- `crates/snap-cli` — agent-friendly `snap` command-line client with JSON
-  envelopes for snapshots and bounded video recordings.
-- `packages/apps/cross/rune` — standalone native Rust/Rune desktop app
-  (`snap-desktop`) for interactive snapshots.
-
 ## Native CLI and desktop app
 
 The Rust CLI captures macOS displays, precise rectangles, windows, or
@@ -76,21 +62,16 @@ running Chromium 116 or newer.
 Firefox and Safari do not currently expose the same silent tab-capture and
 offscreen-document APIs. They are not supported by this build.
 
-## Install for development
+## Install
 
-```bash
-pnpm install
-pnpm build
-```
-
-Then:
+Download `open-snap-chromium.zip` from the
+[latest release](https://github.com/hieudoanm/open.snap/releases/latest) and
+unzip it. Then:
 
 1. Open `chrome://extensions` in a Chromium browser.
 2. Enable **Developer mode**.
-3. Choose **Load unpacked**.
-4. Select `packages/extensions/browsers/typescript/dist/v3` from this
-   repository.
-5. Pin Open Snap and click its toolbar icon.
+3. Choose **Load unpacked** and select the unzipped `v3` directory.
+4. Pin Open Snap and click its toolbar icon.
 
 ## Usage
 
@@ -154,24 +135,3 @@ capture data anywhere.
   minutes.
 - Video data is buffered in memory while recording; very long recordings can use
   substantial memory.
-
-## Commands
-
-```bash
-pnpm install                                      # install workspace dependencies
-pnpm build                                        # build all packages (extension dist + landing site)
-pnpm typecheck                                    # typecheck all packages
-pnpm test                                         # run all tests
-pnpm --filter @open-snap/browser test:coverage    # extension tests with coverage (>=80%)
-pnpm --filter @open-snap/browser icons            # regenerate PNG toolbar icons
-
-cargo test --workspace                             # Rust core/CLI tests
-cargo run -p snap-cli -- doctor --json             # inspect native capture support
-cargo run -p snap-cli -- snapshot --help           # native snapshot CLI
-cd packages/apps/cross/rune && cargo test        # desktop app tests
-```
-
-The extension build writes the loadable bundle to
-`packages/extensions/browsers/typescript/dist/v3`. Run
-`cd packages/extensions/browsers && make package` to write
-`download/open-snap-chromium.zip`.
