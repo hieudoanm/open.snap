@@ -7,8 +7,8 @@ pnpm workspace, Node >= 20; Rust workspace, rust-version 1.89.
 ## Structure
 
 - `packages/extensions/browsers` — `@open-snap/browser`, the Chromium MV3
-  extension workspace (`typescript/`: Vite + TypeScript + Vitest). See its
-  `AGENTS.md`.
+  extension workspace (`typescript/`: Vite + TypeScript + Vitest; `swift/`:
+  experimental Safari packaging wrapper). See its `AGENTS.md`.
 - `packages/landing/` — `@open-snap/landing`, Next.js static export
   marketing/downloads site deployed to GitHub Pages at
   `https://hieudoanm.github.io/open.snap/` (`basePath: "/open.snap"`). See its
@@ -63,4 +63,5 @@ cargo test
 cargo fmt/clippy/test when Rust surfaces change. For behavioral validation, load
 `packages/extensions/browsers/typescript/dist/v3` at `chrome://extensions` and
 click the toolbar action and test all four widget actions on a normal HTTPS
-page.
+page. Run `make -C packages/extensions/browsers safari` when the Swift wrapper
+changes.

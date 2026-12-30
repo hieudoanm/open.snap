@@ -15,7 +15,8 @@ open.snap/
 │   │   │   │   └── shared/           # types, messaging, capture utils
 │   │   │   ├── public/               # MV3 manifest, icons, offscreen.html
 │   │   │   └── dist/v3/              # generated loadable Chromium extension
-│   │   └── download/                 # generated zip/crx artifacts
+│   │   ├── swift/                    # experimental SwiftUI/Safari wrapper
+│   │   └── download/                 # generated zip/crx/Safari artifacts
 │   └── landing/                      # @open-snap/landing — Next.js static site
 ├── crates/                           # native Rust capture core + CLI
 ├── packages/apps/cross/rune/       # native Rune desktop snapshot app
@@ -25,7 +26,9 @@ open.snap/
 ```
 
 Dependency direction is artifact-based:
-`typescript/src → typescript/dist/v3 → download/open-snap-chromium.zip`.
+`typescript/src → typescript/dist/v3 → download/open-snap-chromium.zip` for
+Chromium, and `typescript/dist/v3 → swift/Resources → Open Snap.app` for the
+experimental Safari packaging wrapper.
 
 ## Extension contexts
 

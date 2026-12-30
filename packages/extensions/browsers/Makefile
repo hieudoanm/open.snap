@@ -1,6 +1,7 @@
 TYPESCRIPT_DIR = typescript
+SWIFT_DIR = swift
 
-.PHONY: build package zip crx lint lint-check typecheck test test-coverage format format-check icons clean
+.PHONY: build package zip crx safari lint lint-check typecheck test test-coverage format format-check icons clean
 
 build:
 	$(MAKE) -C $(TYPESCRIPT_DIR) build
@@ -10,6 +11,9 @@ package:
 
 zip crx:
 	$(MAKE) -C $(TYPESCRIPT_DIR) $@
+
+safari:
+	$(MAKE) -C $(SWIFT_DIR) safari
 
 lint:
 	$(MAKE) -C $(TYPESCRIPT_DIR) lint
@@ -37,4 +41,5 @@ icons:
 
 clean:
 	$(MAKE) -C $(TYPESCRIPT_DIR) clean
+	$(MAKE) -C $(SWIFT_DIR) clean
 	rm -rf download

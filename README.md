@@ -60,7 +60,9 @@ The extension targets Chromium browsers with Manifest V3 and the
 running Chromium 116 or newer.
 
 Firefox and Safari do not currently expose the same silent tab-capture and
-offscreen-document APIs. They are not supported by this build.
+download behavior. They are not supported by this build. The repository contains
+an experimental Safari packaging scaffold under
+`packages/extensions/browsers/swift`, but it is not a functional Safari port.
 
 ## Install
 

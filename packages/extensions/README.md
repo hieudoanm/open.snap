@@ -26,6 +26,8 @@ See `browsers/AGENTS.md` for details.
   and `recorder-manager.ts` (`MediaRecorder` lifecycle).
 - `browsers/typescript/src/shared/` — typed runtime messages and capture utils.
 - `browsers/typescript/dist/v3/` — generated loadable Chromium extension.
+- `browsers/swift/` — SwiftUI/Safari packaging wrapper; `Resources/` is
+  generated.
 - `browsers/download/` — generated packaged artifacts.
 
 ## Commands
@@ -35,6 +37,7 @@ Run inside `browsers/` (or via `pnpm --filter @open-snap/browser` from root):
 ```bash
 make build                              # vite -> typescript/dist/v3
 make package                            # + download/open-snap-chromium.zip
+make safari                             # macOS experimental Safari package
 pnpm --filter @open-snap/browser test:coverage
 pnpm --filter @open-snap/browser icons  # regenerate toolbar PNGs
 ```
@@ -46,4 +49,5 @@ pnpm --filter @open-snap/browser icons  # regenerate toolbar PNGs
 - Permissions stay minimal: `activeTab` plus explicit user action is intentional
   — do not add broad host permissions.
 - Validate behavior by loading `typescript/dist/v3` at `chrome://extensions` and
-  exercising all four floating-widget actions on a normal HTTPS page.
+  exercising all four floating-widget actions on a normal HTTPS page. The Safari
+  package is a scaffold, not a supported capture runtime.
