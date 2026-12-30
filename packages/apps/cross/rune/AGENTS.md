@@ -25,4 +25,5 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 cargo build
 cargo run -- --snap /tmp/open-snap-rune.png   # headless visual smoke render
+python3 e2e/capture.py                          # themed screenshot set into e2e/screenshots/
 ```
