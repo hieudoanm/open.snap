@@ -26,8 +26,8 @@ clicking the toolbar action):
 
 | Path                           | Purpose                                                  |
 | ------------------------------ | -------------------------------------------------------- |
-| `packages/extensions/browsers` | `@open-snap/browser` — the extension (Vite + TypeScript) |
-| `packages/landing`             | `@open-snap/landing` — marketing site (Next.js)          |
+| `packages/extensions/browsers` | `@open.snap/browser` — the extension (Vite + TypeScript) |
+| `packages/landing`             | `@open.snap/landing` — marketing site (Next.js)          |
 | `assets/`                      | Canonical branding SVGs and sync scripts                 |
 | `docs/`                        | This specification series                                |
 | `.github/`                     | Community files, templates, CI/Pages workflows           |

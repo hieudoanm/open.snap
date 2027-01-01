@@ -1,6 +1,6 @@
 # 08 — Tech Stack
 
-## Extension (`@open-snap/browser`)
+## Extension (`@open.snap/browser`)
 
 - TypeScript (strict), ES modules.
 - Vite library-mode IIFE builds; entry points are `src/background/index.ts`,
@@ -8,7 +8,7 @@
 - Chrome extension APIs only at runtime — zero runtime npm dependencies.
 - Vitest 5 + jsdom + v8 coverage (≥80% thresholds).
 
-## Landing (`@open-snap/landing`)
+## Landing (`@open.snap/landing`)
 
 - Next.js 16 (App Router) static export, React 19, Tailwind CSS v4, daisyUI 5,
   `react-icons` (Phosphor).

@@ -1,6 +1,6 @@
 # packages/extensions — Open Snap browser extension
 
-`@open-snap/browser` — Chromium MV3 extension (Vite + TypeScript + Vitest) for
+`@open.snap/browser` — Chromium MV3 extension (Vite + TypeScript + Vitest) for
 visible/full-page screenshots and visible/full-page scan videos of web pages.
 See `browsers/AGENTS.md` for details.
 
@@ -32,14 +32,14 @@ See `browsers/AGENTS.md` for details.
 
 ## Commands
 
-Run inside `browsers/` (or via `pnpm --filter @open-snap/browser` from root):
+Run inside `browsers/` (or via `pnpm --filter @open.snap/browser` from root):
 
 ```bash
 make build                              # vite -> typescript/dist/v3
 make package                            # + download/open-snap-chromium.zip
 make safari                             # macOS experimental Safari package
-pnpm --filter @open-snap/browser test:coverage
-pnpm --filter @open-snap/browser icons  # regenerate toolbar PNGs
+pnpm --filter @open.snap/browser test:coverage
+pnpm --filter @open.snap/browser icons  # regenerate toolbar PNGs
 ```
 
 ## Conventions

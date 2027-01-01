@@ -1,8 +1,8 @@
-# @open-snap/landing
+# @open.snap/landing
 
 Marketing site for [Open Snap](https://github.com/hieudoanm/open.snap) — the
-Chromium MV3 extension for visible/full-page screenshots and tab videos.
-Next.js 16 static export deployed to GitHub Pages at
+Chromium MV3 extension for visible/full-page screenshots and tab videos. Next.js
+16 static export deployed to GitHub Pages at
 `https://hieudoanm.github.io/open.snap/` (`basePath: "/open.snap"` in
 production).
 
