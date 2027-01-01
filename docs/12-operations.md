@@ -11,8 +11,8 @@ pnpm test:coverage        # vitest --coverage (80% thresholds)
 pnpm build                # -r build: vite extension + next export
 pnpm format               # prettier --write
 
-pnpm --filter @open-snap/browser build|test:coverage|icons
-pnpm --filter @open-snap/landing dev|build|test|lint|e2e:screenshots
+pnpm --filter @open.snap/browser build|test:coverage|icons
+pnpm --filter @open.snap/landing dev|build|test|lint|e2e:screenshots
 ```
 
 ## Git hooks
@@ -36,7 +36,7 @@ pnpm --filter @open-snap/landing dev|build|test|lint|e2e:screenshots
   trigger from a real floating-widget click, never programmatically.
 - **Service worker restart mid-recording**: persisted `RecordingJob` restores
   badge/state; `finishExternallyEndedRecording` reconciles the offscreen side.
-- **`dist/v3` load errors**: run `pnpm --filter @open-snap/browser build` first;
+- **`dist/v3` load errors**: run `pnpm --filter @open.snap/browser build` first;
   check `chrome://extensions` errors panel for manifest issues.
 
 ## Conventions

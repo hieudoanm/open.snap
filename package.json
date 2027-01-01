@@ -1,5 +1,5 @@
 {
-  "name": "open-snap-workspace",
+  "name": "@open.snap/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "Open Snap browser extension workspace.",

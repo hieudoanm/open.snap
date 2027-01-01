@@ -54,7 +54,7 @@ make safari         # macOS: build/package the experimental Safari wrapper
 make icons          # regenerate toolbar PNGs
 ```
 
-Or run inside `typescript/` / through `pnpm --filter @open-snap/browser`:
+Or run inside `typescript/` / through `pnpm --filter @open.snap/browser`:
 
 ```bash
 pnpm run typecheck  # tsc --noEmit (strict)

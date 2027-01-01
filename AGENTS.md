@@ -29,8 +29,8 @@ pnpm install
 pnpm build        # -r build across the workspace
 pnpm typecheck    # -r typecheck
 pnpm test         # -r test
-pnpm --filter @open-snap/browser test:coverage   # extension coverage (>=80%)
-pnpm --filter @open-snap/browser icons           # regenerate toolbar PNGs
+pnpm --filter @open.snap/browser test:coverage   # extension coverage (>=80%)
+pnpm --filter @open.snap/browser icons           # regenerate toolbar PNGs
 
 cargo fmt --all -- --check                       # workspace Rust formatting
 cargo clippy --workspace --all-targets -- -D warnings

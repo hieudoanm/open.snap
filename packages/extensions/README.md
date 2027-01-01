@@ -32,14 +32,14 @@ See `browsers/AGENTS.md` for details.
 
 ## Commands
 
-Run inside `browsers/` (or via `pnpm --filter @open-snap/browser` from root):
+Run inside `browsers/` (or via `pnpm --filter @open.snap/browser` from root):
 
 ```bash
 make build                              # vite -> typescript/dist/v3
 make package                            # + download/open-snap-chromium.zip
 make safari                             # macOS experimental Safari package
-pnpm --filter @open-snap/browser test:coverage
-pnpm --filter @open-snap/browser icons  # regenerate toolbar PNGs
+pnpm --filter @open.snap/browser test:coverage
+pnpm --filter @open.snap/browser icons  # regenerate toolbar PNGs
 ```
 
 ## Conventions

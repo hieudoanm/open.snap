@@ -46,10 +46,10 @@ pnpm build
 Package-scoped commands:
 
 ```bash
-pnpm --filter @open-snap/browser build     # vite -> typescript/dist/v3
-pnpm --filter @open-snap/browser test:coverage
-pnpm --filter @open-snap/landing dev
-pnpm --filter @open-snap/landing e2e:screenshots
+pnpm --filter @open.snap/browser build     # vite -> typescript/dist/v3
+pnpm --filter @open.snap/browser test:coverage
+pnpm --filter @open.snap/landing dev
+pnpm --filter @open.snap/landing e2e:screenshots
 ```
 
 Regenerate branding with:
