@@ -23,7 +23,7 @@ describe('build packaging configuration', () => {
     };
     const makefile = readPackageFile('Makefile');
 
-    expect(packageJson.name).toBe('@open.snap/browser');
+    expect(packageJson.name).toBe('@open-snap/browser');
     expect(makefile).toContain('NAME = open-snap');
     expect(makefile).toContain('$(NAME)-chromium.zip');
     expect(readManifest().name).toBe('Open Snap');

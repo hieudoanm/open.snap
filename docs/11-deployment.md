@@ -11,7 +11,7 @@ cd packages/extensions/browsers && make package   # vite -> typescript/dist/v3, 
 `packages/extensions/browsers/typescript/dist/v3/` loads unpacked at
 `chrome://extensions`.
 `packages/extensions/browsers/download/open-snap-chromium.zip` is the shareable
-artifact. Icons regenerate via `pnpm --filter @open.snap/browser icons`
+artifact. Icons regenerate via `pnpm --filter @open-snap/browser icons`
 (`typescript/scripts/generate_icons.py`).
 
 On macOS, `cd packages/extensions/browsers && make safari` refreshes the MV3

@@ -1,7 +1,7 @@
 # AGENTS.md — packages/extensions/browsers
 
 Open Snap browser-extension workspace. `typescript/` contains the Chromium MV3
-extension (`@open.snap/browser`) as a Vite + TypeScript package. `swift/`
+extension (`@open-snap/browser`) as a Vite + TypeScript package. `swift/`
 contains the macOS SwiftUI host app and Safari web-extension packaging wrapper.
 
 The supported capture runtime remains Chromium. Safari does not expose the
@@ -54,7 +54,7 @@ make safari         # macOS: build/package the experimental Safari wrapper
 make icons          # regenerate toolbar PNGs
 ```
 
-Or run inside `typescript/` / through `pnpm --filter @open.snap/browser`:
+Or run inside `typescript/` / through `pnpm --filter @open-snap/browser`:
 
 ```bash
 pnpm run typecheck  # tsc --noEmit (strict)

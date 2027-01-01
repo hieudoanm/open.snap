@@ -29,13 +29,13 @@ Thresholds enforced at 80% via `vitest.config.mts`.
 
 ## Manual validation
 
-1. `pnpm --filter @open.snap/browser build` → load
+1. `pnpm --filter @open-snap/browser build` → load
    `packages/extensions/browsers/typescript/dist/v3/` unpacked at
    `chrome://extensions`.
 2. On a normal HTTPS page click the toolbar action and exercise all four
    floating-widget actions; verify files land in `Downloads/open-snap/` and the
    page is restored afterwards.
-3. `pnpm --filter @open.snap/landing e2e:screenshots` after a production build
+3. `pnpm --filter @open-snap/landing e2e:screenshots` after a production build
    for visual regression captures.
 
 ## CI

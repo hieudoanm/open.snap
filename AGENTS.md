@@ -6,10 +6,10 @@ pnpm workspace, Node >= 20; Rust workspace, rust-version 1.89.
 
 ## Structure
 
-- `packages/extensions/browsers` — `@open.snap/browser`, the Chromium MV3
+- `packages/extensions/browsers` — `@open-snap/browser`, the Chromium MV3
   extension workspace (`typescript/`: Vite + TypeScript + Vitest; `swift/`:
   experimental Safari packaging wrapper). See its `AGENTS.md`.
-- `packages/landing/` — `@open.snap/landing`, Next.js static export
+- `packages/landing/` — `@open-snap/landing`, Next.js static export
   marketing/downloads site deployed to GitHub Pages at
   `https://hieudoanm.github.io/open.snap/` (`basePath: "/open.snap"`). See its
   `AGENTS.md`.
@@ -29,8 +29,8 @@ pnpm install
 pnpm build        # -r build across the workspace
 pnpm typecheck    # -r typecheck
 pnpm test         # -r test
-pnpm --filter @open.snap/browser test:coverage   # extension coverage (>=80%)
-pnpm --filter @open.snap/browser icons           # regenerate toolbar PNGs
+pnpm --filter @open-snap/browser test:coverage   # extension coverage (>=80%)
+pnpm --filter @open-snap/browser icons           # regenerate toolbar PNGs
 
 cargo fmt --all -- --check                       # workspace Rust formatting
 cargo clippy --workspace --all-targets -- -D warnings

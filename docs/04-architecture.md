@@ -7,7 +7,7 @@ open.snap/
 ├── packages/
 │   ├── extensions/browsers/          # browser-extension workspace
 │   │   ├── Makefile                  # delegates build/test/package ownership
-│   │   ├── typescript/               # @open.snap/browser — Vite + TypeScript
+│   │   ├── typescript/               # @open-snap/browser — Vite + TypeScript
 │   │   │   ├── src/
 │   │   │   │   ├── background/       # index.ts entry + service-worker orchestration
 │   │   │   │   ├── content/          # index.ts entry + injected page helpers/widget
@@ -17,7 +17,7 @@ open.snap/
 │   │   │   └── dist/v3/              # generated loadable Chromium extension
 │   │   ├── swift/                    # experimental SwiftUI/Safari wrapper
 │   │   └── download/                 # generated zip/crx/Safari artifacts
-│   └── landing/                      # @open.snap/landing — Next.js static site
+│   └── landing/                      # @open-snap/landing — Next.js static site
 ├── crates/                           # native Rust capture core + CLI
 ├── packages/apps/cross/rune/       # native Rune desktop snapshot app
 ├── assets/                           # branding masters + sync scripts
