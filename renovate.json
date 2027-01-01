@@ -6,6 +6,8 @@
     "schedule:weekly",
     ":automergePatch"
   ],
+  "rangeStrategy": "pin",
+  "minimumReleaseAge": "7 days",
   "packageRules": [
     {
       "groupName": "rune",
