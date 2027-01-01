@@ -1,6 +1,6 @@
-mod figlet;
-
 #![forbid(unsafe_code)]
+
+mod figlet;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
